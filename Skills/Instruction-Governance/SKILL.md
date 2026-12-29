@@ -24,7 +24,7 @@ The goal is simple: every rule should be easy to find, easy to read, and owned b
 ## Source Of Truth
 
 - `AGENTS.md`: maintainer and contributor rules for this public repository.
-- `Install.md`: the only external setup instruction users paste into Codex.
+- `Install.md`: the chat starter and sole external setup instruction for a local workspace.
 - `Seed/AGENTS.md`: user-facing workspace operating rules after install.
 - `Seed/Agent-Instructions/Soul.md`: assistant identity, tone, relationship, and felt experience only.
 - `Seed/Agent-Instructions/Skills/`: repeatable workflows copied into user workspaces.
@@ -40,8 +40,7 @@ The goal is simple: every rule should be easy to find, easy to read, and owned b
 - Put repeatable procedures in `Seed/Agent-Instructions/Skills/`.
 - Put public repository development constraints in root `AGENTS.md`.
 - Put assistant personality and tone in `Seed/Agent-Instructions/Soul.md`.
-- Put secret handling workflow in `Seed/Agent-Instructions/Skills/Secrets-Vault/SKILL.md`.
-- Put secret metadata examples in `Seed/Agent-Instructions/Secrets-Vault.md`.
+- Put native sign-in guidance and local scan checkpoints in `Seed/Agent-Instructions/Access-and-Safety.md`.
 - Put project history and accepted decisions in decision logs.
 - Put maintainer-only guidance in `AGENTS.md`, `Architecture/`, or root `Skills/`.
 

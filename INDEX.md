@@ -2,7 +2,9 @@
 
 ## Setup
 
-- [Install.md](Install.md) - short external install instruction for Codex and Claude Code.
+- [Install.md](Install.md) - short starter for any chat and setup for a local workspace.
+- [Using another app](Architecture/agent-apps.md) - chat, Microsoft Copilot, Muse, dots, Claude Duet and T3 Code.
+- [Workspace preparation](scripts/prepare-workspace.mjs) - copy a clean seed into an empty folder or add the missing creator to an existing kit.
 - [ARCHITECTURE.md](ARCHITECTURE.md) - block diagrams for install, setup, self-improvement, templates, updates, and safety gates.
 - [Architecture/README.md](Architecture/README.md) - index of modular Mermaid architecture diagrams.
 - `LICENSE` - Apache License 2.0.
@@ -21,7 +23,7 @@
 - [Seed/Agent-Instructions/Skills/GitHub-Backup/SKILL.md](Seed/Agent-Instructions/Skills/GitHub-Backup/SKILL.md) - optional private GitHub backup workflow.
 - [Seed/Agent-Instructions/Skills/Kit-Feedback/SKILL.md](Seed/Agent-Instructions/Skills/Kit-Feedback/SKILL.md) - user-approved feedback and upstream improvement workflow.
 - [Seed/Agent-Instructions/Skills/Update-Review/SKILL.md](Seed/Agent-Instructions/Skills/Update-Review/SKILL.md) - source cache refresh and update review.
-- [Seed/Agent-Instructions/Skills/Secrets-Vault/SKILL.md](Seed/Agent-Instructions/Skills/Secrets-Vault/SKILL.md) - secrets and scanner workflow.
+- [Access and safety](Seed/Agent-Instructions/Access-and-Safety.md) - native sign-in, fallback and local scanner checkpoints.
 - [Seed/Agent-Instructions/Skills/Project-Planning/SKILL.md](Seed/Agent-Instructions/Skills/Project-Planning/SKILL.md) - minimal organization for ongoing work.
 - [Seed/Agent-Instructions/Skills/Project-Orchestrator/SKILL.md](Seed/Agent-Instructions/Skills/Project-Orchestrator/SKILL.md) - single-agent planning and optional approved delegation.
 - [Templates/README.md](Templates/README.md) - optional reusable templates note.
@@ -45,7 +47,6 @@
 - [Seed/Agent-Instructions/Automation-Log.md](Seed/Agent-Instructions/Automation-Log.md) - automation activity log.
 - [Seed/Agent-Instructions/Improvement-Log.md](Seed/Agent-Instructions/Improvement-Log.md) - skill and workspace improvement log.
 - [Seed/Agent-Instructions/Private-Notes.md](Seed/Agent-Instructions/Private-Notes.md) - private workspace notes.
-- [Seed/Agent-Instructions/Secrets-Vault.md](Seed/Agent-Instructions/Secrets-Vault.md) - secret metadata only.
 - [Seed/Agent-Instructions/Signals/README.md](Seed/Agent-Instructions/Signals/README.md) - signal folder guidance.
 - [Seed/Agent-Instructions/Signals/Incoming.md](Seed/Agent-Instructions/Signals/Incoming.md) - incoming coordination pointers.
 - [Seed/Agent-Instructions/Signals/Outgoing.md](Seed/Agent-Instructions/Signals/Outgoing.md) - outgoing coordination pointers.
@@ -74,6 +75,11 @@ These scripts live inside `Seed/` because they are copied into the user's worksp
 
 ## Business Workflows And Review
 
+- [Skill Creator](Seed/Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md) - turn a finished job into a local workflow, test a second case and undo a change.
+- [Plan my day](Seed/Agent-Instructions/Skills/plan-my-day/SKILL.md) - prioritize rough notes within a time limit.
+- [Compare supplier quotes](Seed/Agent-Instructions/Skills/compare-supplier-quotes/SKILL.md) - delivered cost, order minimums and missing fees.
+- [Follow up on quotes](Seed/Agent-Instructions/Skills/follow-up-on-quotes/SKILL.md) - check which estimates need attention and draft a reply.
+- [Prepare portable skills](scripts/pack-skills.mjs) - text notes and Microsoft and Claude upload formats from public instructions.
 - [Research-Brief](Seed/Agent-Instructions/Skills/Research-Brief/SKILL.md) - focused business workflow loaded only when relevant.
 - [Business-Writing](Seed/Agent-Instructions/Skills/Business-Writing/SKILL.md) - focused business workflow loaded only when relevant.
 - [Meeting-Actions](Seed/Agent-Instructions/Skills/Meeting-Actions/SKILL.md) - focused business workflow loaded only when relevant.
@@ -87,6 +93,6 @@ These scripts live inside `Seed/` because they are copied into the user's worksp
 - [Orchestrated work flow](Architecture/orchestrated-work-flow.md) - bounded approved delegation and integration.
 - [Portable context source](Seed/Agent-Instructions/Portable-Context.md) - the only eligible export file.
 - [Portable context manager skill](Seed/Agent-Instructions/Skills/portable-workspace-context/SKILL.md) - preview, approval, installation, lifecycle, and packaging.
-- [Consumer skill](Seed/Agent-Instructions/Skills/portable-workspace-context/assets/business-ai-workspace/SKILL.md) - explicit invocation from other projects.
+- [Consumer instructions](Seed/Agent-Instructions/Skills/portable-workspace-context/assets/business-ai-workspace/consumer.md) - exposed as a skill only in an approved, detached copy.
 - [Bridge helper](Seed/Scripts/knowledge_bridge.mjs) - managed local snapshots.
 - [Bridge tests](scripts/knowledge_bridge.test.mjs) - isolated lifecycle and privacy checks.

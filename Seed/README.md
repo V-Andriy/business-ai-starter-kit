@@ -1,92 +1,83 @@
 # My AI Workspace
 
-Use this private local folder for business drafts, research, decisions, and
-work you want to continue later. Ask for the outcome you need; the AI handles
-the files and explains what matters.
+Open this folder in Codex, Claude Code or a local T3 Code thread with one
+of those agents. Say what would help. You can paste rough notes, give a
+correction or ask for a draft. The AI takes care
+of finding and saving the right files.
 
-## Start Here
+## Try one job
 
-Try one request with the inputs you already have:
+- "I have half an hour. What needs to happen first on this list?"
+- "Who needs a follow-up on an estimate? Draft the first reply."
+- "Pull the decisions and next actions out of these meeting notes."
+- "Compare these offers, including delivery. What could change the answer?"
+- "Turn this process into a checklist for a new employee."
+- "Write a reply to this customer. Leave it here for me to review."
 
-```text
-Compare these options and recommend one. Show the evidence and what is unknown.
-```
+If you have no material handy, ask to try a made-up example. You can get a
+first result before finishing the short profile and weekly review setup.
 
-```text
-Draft a clear customer follow-up using these notes. Do not send it.
-```
+## Make a job easy to repeat
 
-```text
-Turn these meeting notes into decisions and actions with owners and dates.
-```
+Once the result looks right, say "Save what we just did so I can run it
+again next week." You can add a correction in the same breath.
 
-```text
-Turn this repeated process into a short checklist someone else can follow.
-```
+For example, a bakery owner might say "Only confirm pickup when the kitchen
+approved that time for the same order." The AI will show you how it handles
+a different order, including when it would stop to check with you.
 
-First-time setup includes a short conversation about your work, objective,
-process, constraints, privacy, and preferences. The AI reuses what you already
-shared and asks you to confirm a brief summary. Naming it is optional, and you
-can decline to share sensitive details. A useful draft follows promptly.
-A single draft needs no project structure; ongoing work starts with a brief.
+This saves a local routine, called a skill. It can use one you already have
+or improve it with your approval. You can change your mind.
 
-## How It Works
+- "Draft today's pickup replies from these orders."
+- "What do you check before promising a time?"
+- "From now on, include the quantity if we know it."
+- "Undo that last change. Keep today's drafts."
+- "What have I taught you? Show me one thing we could make easier."
 
-- Codex reads [AGENTS.md](AGENTS.md); Claude Code imports it via [CLAUDE.md](CLAUDE.md).
-- Relevant context loads when needed, with one agent by default.
-- The AI keeps local history; the commit hook scans staged content once.
-- Secret-bearing changes and external handoffs get relevant checks, not routine scans.
-- Extra trackers, hooks, and connectors are not prerequisites.
-- Setup includes one small weekly local maintenance check.
-- Cowork and other tools need a compatibility check before using tool-specific features.
+A saved routine waits for you to ask. It never gives permission to send a
+message, spend money or start a weekly run.
 
-If the tool is unfamiliar, ask for the next step in plain language. You do not
-need a full software tour before doing useful work.
+## If you switch apps
 
-## Main Areas
+Ask for "a short version of this routine for another chat, without customer
+details." Check it before sharing. Paste it with new inputs in your other
+app. A separate copy will need its own corrections. Never upload this folder
+or paste a password into chat. Use the service's sign-in screen if needed.
 
-- `Agent-Instructions/`: context, skills, handoffs, and workspace settings.
-- Project folders: ongoing work, with sources and outputs kept together.
-- [.business-ai-kit/source.md](.business-ai-kit/source.md): source-cache reference for updates.
+## Continue or update
 
-The AI should update only the files affected by new information. Private notes
-are not automatically suitable for customer-facing outputs.
+Open this same folder next time. Say "Where were we?" to find the last
+result and next step. A single task can stay in the conversation. Ongoing
+work gets a short brief alongside its output.
 
-## Maintenance And Updates
+For kit improvements, say "Check for updates and keep my changes." The AI
+reviews the public changes before applying any. It preserves your work,
+checks for local edits and asks before merging changes to your routines.
+You do not need to start over.
 
-Setup confirms the day/time and timezone for one weekly maintenance check,
-explains its scope, and obtains any host consent. If scheduling is unavailable,
-the AI records a blocker and a manual weekly fallback. Unchanged state stays
-quiet. You can ask for an extra manual review. AI checks consume usage;
-a local activity hint does not avoid the cost of starting an AI run.
+## Weekly review
 
-To review kit improvements, ask:
+The small weekly check looks for handoffs and outdated pointers to current
+work. The AI explains usage and asks about timing before scheduling. If you
+decline or your tool cannot run it in this folder, say "Check my workspace
+for anything that needs attention" whenever useful. No automatic run is
+active in that case. You can ask to pause a scheduled check at any time.
 
-```text
-Update my Business AI Starter Kit.
-```
+## How your work is kept
 
-The AI refreshes the source cache, reviews changes, preserves your context,
-and asks before changing sensitive behavior or user-owned files.
+- [Workspace rules](AGENTS.md) are shared through the [Claude Code import](CLAUDE.md).
+- [Skill Creator](Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md)
+  and your saved jobs use the same files in both tools.
+- Local history helps recover changes. The safety check looks for credentials
+  before work enters that history. Review any material before sharing it.
+- The [public source cache](.business-ai-kit/source.md) is separate from
+  your projects. Startup hooks, connected services and cloud backup are optional.
 
-## Portable Context Across Projects
-
-You can optionally prepare a small approved snapshot for use in other projects.
-The bridge exports only `Agent-Instructions/Portable-Context.md`, never live
-access to dossiers, private notes, projects, or credentials. Each install or
-refresh needs an exact preview, a relevant secret check, and explicit approval.
-It does not refresh automatically or run during weekly maintenance.
-
-Invoke `$business-ai-workspace` in Codex or `/business-ai-workspace` in Claude
-Code to load the installed consumer. Multiple workspaces use distinct aliases.
-Target-project rules remain authoritative. Local storage is not local inference:
-the active provider can process the approved snapshot when you invoke it.
-
-The bridge can also create a detached Cowork ZIP for manual upload. Verify the
-current Cowork skill interface and obtain separate approval before uploading.
-Disabling a local snapshot prevents future reads but cannot erase existing
-conversation context or copies already uploaded elsewhere.
-
+For a separate project, ask to preview a [short profile](Agent-Instructions/Skills/portable-workspace-context/SKILL.md)
+of your preferences. You approve the text and where it goes each time.
+It never updates automatically. Your AI provider can process the copy when
+you use it. Turning it off cannot erase previous chats or uploads.
 
 ## Privacy And Support
 

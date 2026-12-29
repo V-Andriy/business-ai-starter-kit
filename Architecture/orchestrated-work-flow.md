@@ -38,7 +38,7 @@ flowchart TD
   Review -- "No" --> Integrate["Lead integrates in dependency order"]
   Reviewer --> Integrate
 
-  Integrate --> Validate["Run relevant checks and Secrets Vault checkpoints"]
+  Integrate --> Validate["Verify the result and relevant safety checks"]
   Validate --> Result{"Success criteria met?"}
   Result -- "No, local fix remains" --> Lead
   Result -- "No, decision or approval needed" --> Inbox["Record clear user decision in Inbox"]

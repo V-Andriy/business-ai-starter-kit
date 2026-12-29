@@ -12,7 +12,15 @@ Follow `../../../AGENTS.md` for safety, local history, and context handling.
 
 ## Choose The Scope
 
-For a manual request, identify the issue or folder the user wants checked.
+For a manual request, identify the issue or folder and go to the smallest
+useful check below. No scheduler is needed.
+
+For setup, first verify that the host can run a persistent weekly task in this local
+workspace. A session timer or a cloud task without these files cannot do
+that. If unsupported, use the manual fallback without asking for a time.
+Never upload the workspace, widen permissions or switch schedulers.
+If the computer or app must stay open, explain that limit.
+
 The setup schedule runs once weekly and covers local workspace continuity:
 actionable inbox changes, stale ongoing-work pointers, and confirmed context
 that needs a small correction. Confirm day/time, timezone, and host consent.
@@ -69,8 +77,10 @@ or paused; close only when complete or abandoned by the user.
 
 For related repositories, verify their current state before reporting a
 pending action. Do not modify those repositories under a workspace review.
-Use strong evidence for any approved durable instruction edit: an explicit
-correction, repeated observed problem, or verified documentation.
+If the approved material shows the same correction recurring, leave one
+concrete suggestion with a before and after example for the owner. In a
+live conversation use [Skill Creator](../business-kit-skill-creator/SKILL.md)
+if they want the change. Maintenance never silently rewrites a workflow.
 
 ## No Change Means No Write
 
@@ -85,7 +95,7 @@ For a meaningful change, keep one compact audit entry in `Automation-Log.md`
 with the result and relevant file pointer. Use `Improvement-Log.md` instead
 for a substantive skill improvement; do not duplicate the narrative.
 Follow the root Git rules for a completed local maintenance batch. Secret
-scanning follows `../Secrets-Vault/SKILL.md`; read-only reviews and unchanged
+scanning follows [Access and safety](../../Access-and-Safety.md); read-only reviews and unchanged
 runs do not trigger a scan.
 
 ## User Handoff

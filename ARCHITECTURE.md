@@ -1,11 +1,15 @@
 # Business AI Starter Kit Architecture
 
-The public repo supplies a seed; each installed workspace is an independent
-private local folder. The source cache is disposable and ignored by Git.
+The public repo supplies a chat starter, standalone business skills and a
+seed for a private local folder. Only the local setup uses Git and the
+ignored source cache. [App compatibility](Architecture/agent-apps.md)
+describes what can carry over with the owner's approval.
 
 ```mermaid
 flowchart TD
   Public["Public source repo"] --> Install["Install.md safety checks"]
+  Public --> Chat["Plain chat starter and reusable note"]
+  Public --> Personal["Selected public instructions for supported personal skills"]
   Public --> Seed["Seed starter files"]
   Install --> Private["Private local workspace"]
   Seed --> Private
@@ -13,6 +17,7 @@ flowchart TD
   Private --> Context["Context and skills loaded on demand"]
   Private --> History["Local Git and secret scanner"]
   Private --> Output["Useful first output"]
+  Output --> Save["On request, test and save the job as a reusable skill"]
   Output --> Ongoing["Brief only for ongoing work"]
   Private --> Cache["Ignored source cache for reviewed updates"]
   Private --> Weekly["One small weekly check; verified schedule or manual fallback"]
@@ -21,9 +26,11 @@ flowchart TD
 
 ## Operating Defaults
 
-One agent uses the current model and relevant sources. Brief user/business
-onboarding and profile confirmation are required before setup completes. One-off work needs no project scaffold. Ongoing work starts with a
-brief and output; additional trackers are created only when warranted.
+One agent uses the current model and relevant sources. Deliver a useful
+result before completing the short profile and weekly review setup. One-off
+work needs no project folder. Ongoing work starts with a brief and output.
+The [Skill Creator](Seed/Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md)
+turns a job the owner wants to repeat into a shared local workflow.
 
 Setup includes one small weekly maintenance check with confirmed timing and
 host consent, or a documented blocker and manual weekly fallback. Reviews
@@ -41,7 +48,7 @@ edits to shared files.
 - [Repository responsibilities](Architecture/repository-responsibilities.md)
 - [Installed workspace](Architecture/installed-workspace-model.md)
 - [First setup](Architecture/first-setup-flow.md)
-- [Maintenance](Architecture/self-improvement-loop.md)
+- [Owner corrections and weekly suggestions](Architecture/self-improvement-loop.md)
 - [Templates](Architecture/templates-flow.md)
 - [Updates](Architecture/update-and-migration-flow.md)
 - [Safety](Architecture/safety-gates.md)
@@ -55,7 +62,8 @@ Mermaid diagram per file and link new documents from the architecture index.
 
 `pnpm check` audits files and scans for secrets. `pnpm check:context` tests
 bounded hook output, read-only behavior, and workspace activity hints in an
-isolated fixture. Manual behavioral scenarios are in the model/skill review.
+isolated fixture. `pnpm test:workspace` checks setup, selective upgrades,
+skill creation and recovery. See the host review for the manual scenarios.
 
 The optional startup hook emits metadata and navigation pointers, not file
 contents. The gate inspects workspace evidence, not home session histories.

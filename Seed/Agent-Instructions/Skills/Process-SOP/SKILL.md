@@ -27,4 +27,4 @@ Walk through a realistic example using the available evidence. Check that inputs
 
 ## Boundary
 
-Deliver the procedure before proposing automation. Do not connect systems, change permissions, or execute the process merely because it is documented. Add a reusable skill only after the workflow is validated and repeated.
+Deliver the procedure. Do not connect systems, change permissions, or execute the process merely because it is documented.

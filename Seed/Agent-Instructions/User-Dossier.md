@@ -34,5 +34,5 @@ The AI should fill this during setup and keep it current when the user shares us
 ## Notes
 
 - Keep this concise, but detailed enough to help future work.
-- Use `Secrets-Vault.md` and the Secrets Vault skill for credentials, tokens, passwords, API keys, and private keys.
+- Leave credentials out of this profile. Follow [Access and safety](Access-and-Safety.md).
 - Store assistant identity and personality preferences in `Soul.md`; store user-specific working preferences here.

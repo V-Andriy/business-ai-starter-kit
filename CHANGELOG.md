@@ -2,11 +2,16 @@
 
 ## Unreleased
 
+- Start in any chat with a short message. Prepare eight standalone jobs and skills as chat notes or individual Microsoft Copilot and Claude uploads.
+- Add daily prioritization, delivered-cost comparisons and follow-up drafts for outstanding estimates.
+- Use native sign-in where available. New workspaces omit the credential inventory and vault skill. Preserve existing storage, local safety checks and custom rules on upgrade.
+- Deliver a first draft before profile questions. Recognize an existing workspace and resume unfinished setup without copying the seed again.
+- Save, test, correct and undo a recurring job with [Skill Creator](Seed/Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md). Existing owners can [add just the creator and merge the routing rule](Seed/Agent-Instructions/Skills/Update-Review/SKILL.md#add-skill-creator-to-an-older-workspace). Keep customized skills, settings and completed setup intact.
+- Check both skill paths, preserve occupied hooks and caches, and keep the portable consumer out of local discovery until installed. Upgrade its bundled asset and packaging helper together.
 - Added optional portable context with exact-preview approvals, managed snapshots, explicit-invocation consumers, multi-workspace aliases, and manual Cowork packaging.
 - Added bounded delegation ownership, isolated worktree guidance, evidence review, and sequential fallback while retaining the single-agent default.
 
 - Simplified canonical workspace rules and context loading; one agent and current model settings are the default.
-- Kept brief first-time business onboarding and profile confirmation required, with an early useful output and optional assistant naming.
 - Reduced heartbeat to one small weekly setup schedule, with verified host support or a documented manual fallback; unchanged state creates no logs.
 - Reduced project scaffolding to a brief for ongoing work; additional trackers are optional.
 - Added four focused business workflows for research, writing, meeting actions, and procedures.

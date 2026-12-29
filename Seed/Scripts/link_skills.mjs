@@ -1,76 +1,42 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import process from 'node:process';
+import { parseArgs } from 'node:util';
 
-// Link the canonical skills folder into the paths each supported AI harness
-// scans for repo skills, so the same skills work in Codex and Claude Code at
-// the same time. The single source of truth is Agent-Instructions/Skills.
-const harnessLinks = [
-  { name: 'Codex', dir: '.agents', link: ['.agents', 'skills'] },
-  { name: 'Claude Code', dir: '.claude', link: ['.claude', 'skills'] },
-];
+const { values } = parseArgs({ options: { workspace: { type: 'string', default: '.' } } });
+const root = fs.realpathSync(values.workspace);
+const instructions = path.join(root, 'Agent-Instructions');
+const skills = path.join(instructions, 'Skills');
+const stat = file => fs.lstatSync(file, { throwIfNoEntry: false });
 
-function parseWorkspace() {
-  const idx = process.argv.indexOf('--workspace');
-  if (idx !== -1 && process.argv[idx + 1]) {
-    return path.resolve(process.argv[idx + 1]);
+function checkHost(name) {
+  const dir = path.join(root, name);
+  const link = path.join(dir, 'skills');
+  const parent = stat(dir);
+  if (parent && !parent.isDirectory()) throw new Error('Preserved a linked or non-directory ' + name);
+  const existing = stat(link);
+  if (existing && (!existing.isSymbolicLink() || !fs.existsSync(link) || fs.realpathSync(link) !== skills)) {
+    throw new Error('Preserved the existing ' + name + '/skills. Check its contents before making changes.');
   }
-  return process.cwd();
+  return { name, dir, link, existing };
 }
 
-function sameTarget(actual, expected) {
-  return path.resolve(path.dirname(actual), fs.readlinkSync(actual)) === expected;
-}
-
-function linkSkills(workspace, skillsTarget, harness) {
-  const harnessDir = path.join(workspace, harness.dir);
-  const linkPath = path.join(workspace, ...harness.link);
-
-  fs.mkdirSync(harnessDir, { recursive: true });
-
-  let existingLinkStat = null;
-  try {
-    existingLinkStat = fs.lstatSync(linkPath);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+try {
+  if (!stat(instructions)?.isDirectory() || !stat(skills)?.isDirectory()) {
+    throw new Error('Expected a local Agent-Instructions/Skills directory.');
   }
-
-  if (existingLinkStat) {
-    if (existingLinkStat.isSymbolicLink() && sameTarget(linkPath, skillsTarget)) {
-      console.log(`${harness.name} skills link already exists: ${path.relative(workspace, linkPath)} -> ${path.relative(workspace, skillsTarget)}`);
-      return true;
+  // Inspect both locations before creating either link.
+  const hosts = ['.agents', '.claude'].map(checkHost);
+  for (const { name, dir, link, existing } of hosts) {
+    if (!existing) {
+      fs.mkdirSync(dir, { recursive: true });
+      const windows = process.platform === 'win32';
+      fs.symlinkSync(windows ? skills : path.relative(dir, skills), link, windows ? 'junction' : 'dir');
     }
-    console.error(`Cannot create ${harness.name} skills link because this path already exists: ${linkPath}`);
-    console.error('Move or remove that path manually, then run this script again.');
-    return false;
+    if (fs.realpathSync(link) !== skills) throw new Error('Could not verify ' + name + '/skills');
+    console.log('Verified ' + name + '/skills -> Agent-Instructions/Skills');
   }
-
-  const linkTarget = process.platform === 'win32'
-    ? skillsTarget
-    : path.relative(harnessDir, skillsTarget);
-
-  try {
-    fs.symlinkSync(linkTarget, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
-    console.log(`Created ${harness.name} skills link: ${path.relative(workspace, linkPath)} -> ${path.relative(workspace, skillsTarget)}`);
-    return true;
-  } catch (error) {
-    console.error(`Could not create ${harness.name} skills link: ${error.message}`);
-    return false;
-  }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 }
-
-const workspace = parseWorkspace();
-const skillsTarget = path.join(workspace, 'Agent-Instructions', 'Skills');
-
-if (!fs.existsSync(skillsTarget)) {
-  console.error(`Skills target is missing: ${skillsTarget}`);
-  process.exit(1);
-}
-
-let ok = true;
-for (const harness of harnessLinks) {
-  if (!linkSkills(workspace, skillsTarget, harness)) ok = false;
-}
-
-process.exit(ok ? 0 : 1);

@@ -1,111 +1,60 @@
-# Setup Plan
+# First visit
 
-Purpose: establish essential local safety, useful business context, and one
-small weekly maintenance check before marking first-time setup complete.
+Help with one job before asking profile questions. If setup was interrupted,
+check [Agent State](Agent-State.md) and pick up only the unfinished steps.
 
-## Essential Local Setup
+## Meet the owner where they are
 
-1. Confirm the workspace path and preserve existing files. If installation
-   needs a non-empty or unclear target, ask for a safe location before copying.
-2. Explain any cloud-sync or offloading risk for the chosen folder.
-3. Check Node.js LTS, Git, and pnpm. Explain any needed installation and use
-   the platform's supported installer. Use Corepack for pnpm when available;
-   npm is allowed only to bootstrap pnpm.
-4. Initialize local Git on `main` when possible and run `pnpm hooks:install`.
-5. Run `pnpm skills:link`; verify `.agents/skills` and `.claude/skills` point to
-   `Agent-Instructions/Skills/`. Keep `CLAUDE.md` importing `AGENTS.md`.
-6. Confirm `.env` and `.business-ai-kit/source/` are ignored. Run
-   `pnpm kit:update` if the public source cache is missing.
-7. Save coherent setup changes locally. The pre-commit hook scans the staged
-   snapshot automatically; follow `Skills/Secrets-Vault/SKILL.md` for any
-   missing hook, scan failure, or secret-bearing material.
+- **They brought work.** Use it. Give a draft, recommendation or next
+  action. If a missing fact would change a promise or price, leave it open
+  and ask that one question. A short excerpt can replace a blocked connection.
+- **They know the problem.** Offer to do the smallest useful part. "If you
+  give me the two offers, I'll check which costs less with delivery."
+- **They want to explore.** Show a fictional result before asking for data.
+  "A shop needs 100 boxes. At $2 each plus $40 delivery, the total is $240.
+  At $2.25 delivered, it's $225. The second offer saves $15." Offer to use
+  their numbers or switch to a draft or a plan for today.
+- **They have five minutes.** Deliver the useful part now. Leave one short
+  way to resume. Never delay a safe chat response for setup or a sign-in.
 
-Record actual results and concrete blockers in `Agent-State.md`. Do not run a
-separate full-workspace scan just because setup started.
-Codex and Claude Code are the supported instruction pairing. Check current
-documentation for other harnesses before claiming imports, hooks, skills, or
-scheduling work there. Startup hooks remain optional.
+Use the owner's correction to improve today's output. If they want to reuse
+the result, follow [Save And Reuse Work](../AGENTS.md#save-and-reuse-work).
+Show one thing they can say next time. Skip the tour of features.
 
-## Required First Conversation
+## Behind the scenes
 
-Use a brief conversation to learn enough to help well. Reuse information
-already supplied or available in approved references; do not ask it again.
-Ask one or two closely related questions at a time. Explain why only when
-it is not obvious. Collect:
+Confirm a local workspace, hidden files, sync risk and available Git, Node.js
+LTS and pnpm. Explain a missing tool and obtain any needed permission. Avoid
+global changes. If a step is blocked, keep working safely in chat and say
+what is still unsaved or unverified.
 
-- the user's role and what the business or work does
-- the near-term outcome or problem the user wants help with
-- the current process, tools, and useful reference material
-- important constraints and privacy boundaries
-- preferred communication style
-- timezone and a suitable weekly maintenance day/time
+1. Run `pnpm hooks:install` for local history on main. Verify the active hook
+   and preserve existing hooks. Follow [Access and safety](Access-and-Safety.md).
+2. Run `pnpm skills:link`. Verify the `@AGENTS.md` import in `CLAUDE.md` and run
+   `node Agent-Instructions/Skills/business-kit-skill-creator/scripts/workflow.mjs check business-kit-skill-creator`.
+   Check [host discovery](Skills/Update-Review/SKILL.md#verify-discovery).
+3. Verify Git ignores `.env`, `.business-ai-kit/source/` and backups. Prepare
+   the public cache with `pnpm kit:update` if missing. A network failure
+   defers update checks without blocking today's work.
+4. Record verified results and blockers in Agent State. Save the setup
+   locally. If Git lacks an identity, use a local placeholder for this
+   checkpoint. Never require an email or a GitHub account.
 
-Assistant naming is optional. Do not require email, contact details, sensitive
-personal information, or a long biography. If the user prefers not to share
-an item, record that boundary and proceed with the stated limitation.
+## Finish together
 
-Inspect supplied references before asking follow-up questions. If access fails,
-explain what is missing and offer an export or copied excerpt. For credentials,
-use `Skills/Secrets-Vault/SKILL.md` without repeating raw values.
+Summarize what you learned from the job in a sentence or two. For example,
+"You handle purchasing for a bakery. You want the delivered total first
+and a warning about missing costs. Is that right?" Cover the role, business,
+goal, usual process, important limits and preferences as relevant. Ask only
+about consequential gaps. Confirm or correct before saving broad facts.
+A minimal profile can record a preference to keep details private.
 
-Show a short profile summary separating confirmed facts, assumptions, and
-unknowns. Ask the user to confirm or correct it before setup is complete.
-Save useful confirmed user facts in `User-Dossier.md`, business facts in
-`Business-Dossier.md`, and project detail in the relevant brief. Update
-`Soul.md` only for assistant identity and communication preferences.
+Follow [Workspace Heartbeat](Skills/Workspace-Heartbeat/SKILL.md) once.
+Explain usage before offering a weekly check. If the owner declines or no
+persistent local schedule is available, record the reason and manual fallback.
+Skip timing questions in that case. Leave optional integrations off.
 
-## First Useful Output
-
-Use onboarding to understand the requested outcome, then make a useful first
-draft promptly. Do not turn every answer into another profile question.
-A draft can be an onboarding milestone, but it does not replace the required
-profile confirmation or weekly maintenance setup.
-
-If no outcome is named, offer a small relevant choice: a customer message,
-options comparison, meeting action list, or process checklist.
-A one-off task needs no project scaffold. Use `Skills/Project-Planning/SKILL.md`
-for work that will continue across sessions.
-
-## Weekly Maintenance Setup
-
-Follow `Skills/Workspace-Heartbeat/SKILL.md` to configure one small weekly check.
-Explain its local scope, weekly cadence, AI resource use, and how to pause it.
-Confirm the timezone/day/time and any consent required by the host scheduler.
-Use the host's actual supported scheduling tool; do not fabricate capability
-or install an alternate scheduler silently.
-
-Check for an existing matching schedule before creating one. Verify the saved
-configuration and record its id, scope, timezone, and next run in `Agent-State.md`.
-If scheduling is unavailable or consent is withheld, record the concrete blocker
-and a manual weekly fallback. Never label that fallback an active automation.
-The fallback is an explicit limitation, not a reason to invent unattended work.
-
-## Optional Capabilities
-
-Offer only when relevant:
-
-- Private GitHub backup: `Skills/GitHub-Backup/SKILL.md`; external setup and
-  first push require approval. Local Git is enough for local continuity.
-- Startup context hook: opt-in via `pnpm startup-hook:install`; explain its
-  navigation hints and any host trust prompt before installation.
-- Feedback: `Skills/Kit-Feedback/SKILL.md`; external sharing requires approval.
-
-- Portable context: `Skills/portable-workspace-context/SKILL.md`; curate only
-  `Portable-Context.md` for cross-project use. Exact preview and approval are
-  required before installing or refreshing the user-level snapshot. It is not
-  a live link, and setup does not require enabling it.
-
-Keep the current model/settings by default. Extra trackers and agents are not
-setup requirements.
-
-## Close Setup
-
-Verify essential local checks, the confirmed short profile, and one verified
-weekly schedule or a documented scheduling blocker with manual weekly fallback.
-Record actual results without claiming unperformed checks passed. Keep setup
-partial if an essential safety check or profile confirmation remains unresolved.
-
-Move handled setup items from `Inbox.md` to `Outbox.md`; keep only real blockers
-or follow-ups. Remove setup from active threads when complete. Remove this
-temporary checklist only after completion; retain it for unresolved essentials.
-Tell the user what is ready, any fallback limitation, and the next useful action.
+After essential safety checks, profile confirmation and a verified schedule
+or manual fallback, move handled setup items from Inbox to Outbox. Remove
+only the setup section from Active Threads and retire this checklist.
+Otherwise leave the open step for later. Never repeat declined offers.

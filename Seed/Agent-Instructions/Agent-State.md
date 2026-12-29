@@ -9,6 +9,7 @@ Daily behavior lives in `../AGENTS.md`; do not duplicate its rules here.
 - Secret scanner hook: pending
 - Skills links: pending
 - Kit source cache: pending
+- Initial seed revision: unknown
 - Local Git checkpoint: pending
 - Required user/business onboarding: pending
 - Profile summary confirmation: pending

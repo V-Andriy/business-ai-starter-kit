@@ -27,4 +27,4 @@ Check names, numbers, dates, links, factual claims, and the requested action. Re
 
 ## Boundary
 
-Drafting does not authorize sending, publishing, uploading, or contacting a recipient. Use root approval rules before any external action. Save a reusable pattern only when the user repeats this workflow.
+Return the draft for review. Ask before sending, publishing, uploading or contacting anyone.

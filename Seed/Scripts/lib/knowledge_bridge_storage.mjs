@@ -93,8 +93,12 @@ function claudeFrontmatter(text) {
 
 export function composeSkill(destination, target, paths, registry) {
   fs.cpSync(paths.asset, destination, { recursive: true, errorOnExist: true });
+  // Repository discovery can reach nested SKILL.md files. Expose this one
+  // only in the approved, detached copy.
+  const skillFile = path.join(destination, 'SKILL.md');
+  if (fs.existsSync(skillFile)) throw new Error('Unexpected SKILL.md in the bundled consumer. Review the local upgrade.');
+  fs.renameSync(path.join(destination, 'consumer.md'), skillFile);
   if (target.kind === 'claude') {
-    const skillFile = path.join(destination, 'SKILL.md');
     fs.writeFileSync(skillFile, claudeFrontmatter(fs.readFileSync(skillFile, 'utf8')));
   }
   const refs = path.join(destination, 'references');

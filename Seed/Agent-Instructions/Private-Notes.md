@@ -6,7 +6,7 @@ Rules:
 
 - Treat this file as private.
 - Do not move content from here into project files, public files, external tools, or published outputs without explicit approval.
-- Do not store raw secrets here. Use `Secrets-Vault.md` for secret metadata and `.env` or Doppler for values.
+- Keep credentials out of notes. Follow [Access and safety](Access-and-Safety.md).
 
 ## Notes
 

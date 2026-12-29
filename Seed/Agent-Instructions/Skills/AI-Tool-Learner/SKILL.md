@@ -1,61 +1,41 @@
 ---
 name: ai-tool-learner
-description: Use when the user asks how to use their current AI tool or needs one practical feature explained to finish a task.
+description: Help an owner start in an unfamiliar AI app, use the kit with another tool or recover when a feature is missing.
 ---
 
-# AI Tool Learner
+# Help with this app
 
-Teach only what helps the next action. Do not turn a business task into a
-software tour or make orientation a setup requirement.
+Start with the owner's task. Give one next action and say what they should
+see. If a feature is missing, keep working from a short example. Never require
+a software tour, account connection or model choice.
 
-## Identify The Tool
+## Find what works here
 
-Use runtime evidence or the user's description. Both `.agents/skills` and
-`.claude/skills` may exist in this workspace, so files alone do not identify
-the running tool. Ask briefly if the surface is unclear.
+Use the actual session and permissions. Ask which app only if it changes the
+next action. Verify current first-party guidance before naming a button,
+supported import, cost or permission. Do not assume a subscription or ask
+for new access just to try the kit.
 
-Codex and Claude Code use different interfaces. Cowork is a separate product
-surface; do not assume it supports Claude Code instruction imports, hooks,
-settings, scheduling, or skills.
+- **Any chat.** Work with what the owner chooses to share. Give a useful
+  result here. For reuse, provide a short instruction they can paste with
+  fresh inputs. A past chat may be unavailable next time.
+- **Personal skills.** Check whether this account can create, edit and
+  disable a skill. Show the exact proposed content and destination before
+  saving. Verify the saved version or tell the owner which step is pending.
+- **Local folder.** Confirm the active agent can read and write the intended
+  private workspace. In T3 Code check the provider, computer, current folder
+  and thread permissions. Respect disabled skills. Use the existing workspace
+  rules and job files. Never assume a remote computer sees the same files.
 
-## Verify Then Explain
+## Switching tools
 
-Read current official or local documentation before giving specific UI steps,
-feature availability, model choices, limits, or pricing. Use the documentation
-for the actual surface. If verification is unavailable, say so and offer a
-general next step without inventing labels or support.
+Use the owner's plain-language description of the job first. If they want
+to transfer a routine, prepare just its instructions without examples from
+real customers. Explain what the receiving service will store. Get approval
+before any upload. Never transfer the workspace, credentials, history or
+account approvals. For an approved cross-project profile use the separate
+[portable context workflow](../portable-workspace-context/SKILL.md).
 
-Useful starting points:
-
-- [Codex documentation](https://developers.openai.com/codex)
-- [Codex skills](https://developers.openai.com/codex/skills)
-- [Claude Code documentation](https://code.claude.com/docs/en/overview)
-- [Claude Code memory](https://code.claude.com/docs/en/memory)
-- [Claude Code skills](https://code.claude.com/docs/en/skills)
-- [Claude help](https://support.claude.com/): use current Cowork articles for Cowork.
-
-Give one action, where to do it when verified, and why it helps. Offer a longer
-tour only when requested. Use the terms visible in the user's tool.
-
-## Relevant Teaching Moments
-
-- Review: inspect the changed output before publishing or sharing.
-- Planning: agree on uncertain goals before a large implementation.
-- Permissions: explain why the next action needs approval.
-- Input: use pasted notes, files, or supported voice/dictation when easier.
-- Skills: use a workflow for a repeated task; avoid installing a large library.
-- Automations: an explicit recurring task uses AI resources when it runs.
-- Connectors: use only when the requested task needs an external service.
-- Portable context: an explicitly invoked approved snapshot for another project,
-  managed by `../portable-workspace-context/SKILL.md`. Explain provider processing,
-  exact-preview approval, and revocation limits before installation.
-
-Keep the current model/settings by default. Explain that consumption depends
-on workload and tool limits; do not promise a $20 plan will cover a workload.
-A stronger model or parallel agents may help a specific difficult task, but
-neither is a default orientation step.
-
-## Done
-
-The user knows one practical next action, guidance matches the actual tool,
-and any unverified detail is labeled. Continue the business task promptly.
+Check the destination with a fictional case. If it cannot import a routine,
+give the owner a ready-to-copy note and keep the original intact. Changes
+in one copy do not automatically reach the other. Return to the job.

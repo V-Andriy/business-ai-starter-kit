@@ -1,11 +1,10 @@
-# Business AI Kit Source
+# Business AI Kit source
 
-Public kit:
+Public repository
 https://github.com/V-Andriy/business-ai-starter-kit
 
-Local ignored cache:
-.business-ai-kit/source/
+The ignored local cache is `.business-ai-kit/source/`. It holds public
+reference files only. Keep private work and custom skills in the workspace.
 
-Use this source when the user asks for setup guidance, updates, safety instructions, skills, or workspace review behavior.
-
-Do not store private user context in `.business-ai-kit/source/`.
+For updates follow [Update Review](../Agent-Instructions/Skills/Update-Review/SKILL.md).
+A cache refresh alone changes no installed rules or skills.

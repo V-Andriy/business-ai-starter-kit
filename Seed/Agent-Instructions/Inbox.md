@@ -1,13 +1,9 @@
 # Inbox
 
-Purpose: actionable handoffs for the next live conversation.
-
-Keep only items that need attention. Details belong in their project files.
-Routine checks and unchanged pending decisions do not create new items.
-Follow `../AGENTS.md` for handoff handling.
+Keep actionable handoffs for the next live conversation here. Keep details
+with the work. Follow [workspace rules](../AGENTS.md) for resolved items.
 
 ## Pending
 
-- Run essential local checks in `Setup-Plan.md`, then help with the user's
-  brief onboarding and confirmed profile, configure weekly maintenance or its
-  documented fallback, and produce the first useful output.
+- First visit. Help with today's job, then finish the remaining steps in
+  [Setup Plan](Setup-Plan.md). Reuse what the owner has already shared.
