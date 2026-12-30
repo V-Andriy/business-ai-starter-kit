@@ -30,9 +30,9 @@ start in chat. Never upload a workspace to make a tool compatible.
 2. For an installed kit (`AGENTS.md`, `Agent-Instructions/` and
    `.business-ai-kit/source.md`), follow its rules and relevant handoff.
    Resume unfinished setup only. Never copy the seed again. For a requested
-   upgrade compare the installed update skill with the verified public
-   [Update Review](Seed/Agent-Instructions/Skills/Update-Review/SKILL.md)
-   before applying anything.
+   upgrade read the current public [Update Review](Seed/Agent-Instructions/Skills/Update-Review/SKILL.md)
+   before running any installed updater. Older installations need a separate
+   clean checkout for comparison.
 3. For any other non-empty or uncertain folder, offer a separate empty
    location and get the owner's choice. Never clear or overwrite files.
 4. Check Git and Node.js LTS. Use a clean public checkout or clone

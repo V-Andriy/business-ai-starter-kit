@@ -73,10 +73,14 @@ Open the same folder and describe what you need. "Where were we?" picks up
 ongoing work. A single draft needs no project folder. You can also compare
 supplier offers, pull actions out of a meeting or make a checklist for staff.
 
-Already have the kit? Ask it to review the latest kit updates and add Skill
-Creator. The AI compares changes with your local version, explains anything
-that affects your work and asks before merging. Keep using your existing
-workspace. You do not need another installation.
+Already have the kit? Open your existing workspace and paste this message.
+
+```text
+Review the latest kit using a separate copy. Leave my current files alone.
+Read this guide before running any updater. Show me how to add Skill Creator
+and keep my changes. Ask before applying anything.
+https://raw.githubusercontent.com/V-Andriy/business-ai-starter-kit/refs/heads/main/Seed/Agent-Instructions/Skills/Update-Review/SKILL.md
+```
 
 ## What local setup includes
 

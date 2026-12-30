@@ -1,13 +1,15 @@
 # Reviewed workspace updates
 
 Refreshing the ignored public cache and applying changes to a private
-workspace are separate operations. The installed
+workspace are separate operations. The current public
 [Update Review skill](../Seed/Agent-Instructions/Skills/Update-Review/SKILL.md)
 owns the procedure.
 
 ```mermaid
 flowchart TD
-  Request["Owner requests update or approves a scoped review"] --> Check{"Cache status"}
+  Request["Owner requests update or approves a scoped review"] --> Helper{"Verified current updater?"}
+  Helper -- "No" --> Preserve
+  Helper -- "Yes" --> Check{"Cache status"}
   Check -- "Missing" --> Clone["Clone public source"]
   Check -- "Verified clean" --> Fetch["Fetch default branch and fast-forward only"]
   Check -- "Unexpected, broken or edited" --> Preserve["Keep original and compare in a separate checkout"]

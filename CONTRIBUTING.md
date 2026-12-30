@@ -40,3 +40,10 @@ documentation graph and file sizes fully clean.
 - `Seed/Agent-Instructions/Skills/` is the canonical skills folder.
 - `Seed/Scripts/` should stay small, local, auditable, and dependency-light.
 - `Templates/` contains the optional startup hook. Project/app templates remain future work.
+
+## Changelog
+
+Add user-visible changes and upgrade steps under Unreleased in the
+[changelog](CHANGELOG.md). For a numbered update, move pending notes under
+the version and date. Keep Unreleased and prior entries. Run `pnpm check`
+to verify the latest entry matches `VERSION` and both packages.

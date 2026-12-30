@@ -62,6 +62,18 @@ before(() => {
 });
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
 
+test('the latest changelog entry matches the source version', () => {
+  const version = read('.', 'VERSION').trim();
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.equal(JSON.parse(read('.', 'package.json')).version, version);
+  const sections = read('.', 'CHANGELOG.md').split(/^## /m).slice(1);
+  const titles = sections.map(section => section.split(/\r?\n/, 1)[0]);
+  assert.equal(titles[0], 'Unreleased');
+  assert.equal(titles[1].split(' - ')[0], version);
+  assert.equal(new Set(titles.map(title => title.split(' - ')[0])).size, titles.length);
+  assert.match(sections[1], /^- \S/m, 'Include the changes in the numbered entry.');
+});
+
 test('ordinary chat and both upload formats contain only the selected public instructions', t => {
   const { starter, skills } = portableFiles();
   assert.ok(starter.length < 900 && !/https?:|pnpm|\.md\b/.test(starter));
@@ -104,6 +116,7 @@ test('preview, refuse hidden contents and reject an unrelated folder even for ad
 
 test('fresh install, both host paths, one entry per skill and a working staged hook', () => {
   const root = fresh();
+  assert.equal(JSON.parse(read(root, 'package.json')).version, read('.', 'VERSION').trim());
   assert.equal(git(root, 'branch', '--show-current').trim(), 'main');
   assert.match(read(root, 'CLAUDE.md'), /^@AGENTS\.md$/m);
   assert.match(read(root, 'AGENTS.md'), /business-kit-skill-creator\/SKILL\.md/);
@@ -131,11 +144,13 @@ test('fresh install, both host paths, one entry per skill and a working staged h
   assert.equal(git(root, 'status', '--porcelain'), '');
 });
 
-test('cache refresh and approved creator addition leave custom work, setup and local edits intact', () => {
+test('a separate checkout adds the creator without using the old updater or changing the cache', () => {
   const root = fresh();
   fs.rmSync(path.join(root, skills, creator), { recursive: true });
   fs.unlinkSync(path.join(root, 'Agent-Instructions/Setup-Plan.md'));
   const keep = {
+    'Scripts/update_kit.mjs': 'throw new Error("Do not use the old updater");',
+    [cache + '/VERSION']: '0.1.0',
     'AGENTS.md': '# Bakery rules\nKeep order references internal.\n',
     'Agent-Instructions/Agent-State.md': 'Setup complete. Manual review only.',
     'Agent-Instructions/Inbox.md': 'Review the Easter order.',
@@ -149,10 +164,7 @@ test('cache refresh and approved creator addition leave custom work, setup and l
   save(root);
   write(root, 'Spring orders/draft.md', 'Unsaved draft');
   const status = git(root, 'status', '--porcelain');
-  const update = ['Scripts/update_kit.mjs', '--repo', source];
-  node(root, ...update);
-  node(root, ...update);
-  const add = [cache + '/scripts/prepare-workspace.mjs', 'add-creator'];
+  const add = [prepare, 'add-creator'];
   node(root, ...add);
   assert.equal(git(root, 'status', '--porcelain'), status);
   assert.ok(!exists(root, workflow));
@@ -165,9 +177,6 @@ test('cache refresh and approved creator addition leave custom work, setup and l
   for (const [name, content] of Object.entries(keep)) assert.equal(read(root, name), content);
   assert.equal(read(root, 'Spring orders/draft.md'), 'Unsaved draft');
   assert.ok(!exists(root, 'Agent-Instructions/Setup-Plan.md'));
-  write(root, cache + '/local.txt', 'Unexpected local work');
-  assert.match(blocked(root, ...update), /local changes/);
-  assert.equal(read(root, cache + '/local.txt'), 'Unexpected local work');
 });
 
 test('save the worked example, reuse from both paths, refine in place and restore only that change', () => {
@@ -238,6 +247,10 @@ test('a failed cache fetch and a changed origin preserve the last good checkout'
   assert.equal(read(root, 'AGENTS.md'), previous);
   assert.match(read(root, cache + '/Seed/AGENTS.md'), /New public revision/);
   const revision = git(path.join(root, cache), 'rev-parse', 'HEAD');
+  write(root, cache + '/local.txt', 'Unexpected local work');
+  assert.match(blocked(root, ...update), /local changes/);
+  assert.equal(read(root, cache + '/local.txt'), 'Unexpected local work');
+  fs.unlinkSync(path.join(root, cache, 'local.txt'));
   fs.renameSync(remote, remote + ' unavailable');
   assert.match(blocked(root, ...update), /fetch/);
   assert.match(blocked(root, 'Scripts/update_kit.mjs', '--repo', source), /Unexpected cache source/);

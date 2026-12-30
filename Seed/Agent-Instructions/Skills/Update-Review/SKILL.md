@@ -9,27 +9,27 @@ description: Check for improvements to Business AI Starter Kit, upgrade an exist
 do, what stays intact and what requires approval. A maintenance run may
 review updates only within its agreed scope. It cannot approve them.
 
-## Refresh the source
+## Choose a safe source
 
-1. Check workspace status, the installed rules and any recorded source revision
-   in the setup state or update log. A cache revision is not proof of an
-   applied update. Never copy the whole seed over an existing workspace.
-2. Verify the cache and its parent are local directories, ignored by Git
-   where appropriate. Check the remote against `.business-ai-kit/source.md`
-   and the official public repository. Do not run an unknown checkout,
-   expose a remote containing credentials or authenticate for a public read.
-3. For a missing or clean, verified cache, use `pnpm kit:update`. It refreshes
-   only `.business-ai-kit/source/`. On a network failure keep the working
-   copy. Do not call stale results current.
-4. For local changes, an unexpected source, a link, a broken cache or a
-   conflict, stop before replacing anything. Use a fresh public checkout in
-   a separate temporary directory for comparison. For approved recovery,
-   preserve the original local directory in a unique ignored
+1. Check workspace status, installed rules and recorded updates. A cache
+   revision cannot prove what was applied. Never reinstall over owner work.
+2. Inspect the installed update command and `Scripts/update_kit.mjs` before
+   refreshing. The September helper moves the cache after a failed pull.
+   For an older, modified or unknown updater, skip `pnpm kit:update`. Use a
+   clean checkout of https://github.com/V-Andriy/business-ai-starter-kit
+   outside the workspace for comparison. Leave the cache alone. If offline,
+   defer the refresh. Review replacing the updater as a separate change.
+3. With the verified 0.2.0 updater, check the cache is local, ignored by Git
+   and free of redirected paths. Verify any remote against the official source.
+   Use `pnpm kit:update` only for a missing or clean, verified cache. Never
+   expose credentials, authenticate for a public read or run unknown code.
+4. For a failed refresh, edited cache, unexpected origin, link or conflict,
+   preserve the original. Use a separate checkout as above. For approved
+   recovery, back up the original in a unique ignored
    `.business-ai-kit/backups/` location before restoring the cache.
-5. Read the public `CHANGELOG.md`, `VERSION` and relevant changes. Compare
-   actual files, including unreleased changes. Inspect proposed code before
-   running it. Never change the host, a plugin or a global setting as part
-   of a kit update.
+5. Compare `CHANGELOG.md`, `VERSION` and the actual files, including
+   unreleased changes. Review code before running it. Leave the host,
+   plugins and global settings alone.
 
 ## Decide file by file
 
@@ -55,15 +55,15 @@ review updates only within its agreed scope. It cannot approve them.
 Check for an existing local equivalent and for name collisions in the host.
 The kit's `business-kit-skill-creator` can coexist with `skill-creator`.
 Review the public helper and its import. From the private workspace root,
-preview just this addition with the verified source checkout.
+substitute the verified checkout from above for `<source>`. Use the separate
+checkout for older installations, even if a cache exists.
 
 ```text
-node .business-ai-kit/source/scripts/prepare-workspace.mjs add-creator
+node "<source>/scripts/prepare-workspace.mjs" add-creator
 ```
 
-After approval, repeat with `--apply`. This adds only the missing creator
-folder. If occupied, compare and preserve the existing files. For a very
-old layout, verify the workspace first and propose a manual merge.
+After approval, repeat with `--apply` to add only the missing creator.
+For an occupied path or unfamiliar layout, preserve it and compare manually.
 
 Merge the approved "Save And Reuse Work" section from `Seed/AGENTS.md`
 into the local rules. Reconcile any repeat-count restrictions in the local
