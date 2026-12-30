@@ -6,6 +6,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const stat = file => fs.lstatSync(file, { throwIfNoEntry: false });
+const simpleHeader = /^---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n/;
 // Known system names and reserved folders. Also check the active app's list.
 const reserved = new Set([
   'skill-creator', 'skill-installer', 'openai-docs', 'imagegen', 'review-agent', 'create-statusline',
@@ -28,18 +29,23 @@ function declaredName(text) {
 }
 
 // Codex can discover nested SKILL.md files, even inside bundled assets.
-function checkDeclarations(folder, name, skip) {
+function checkDeclarations(folder, name, skip, body) {
   for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
     const file = path.join(folder, entry.name);
-    if (entry.isDirectory()) checkDeclarations(file, name, skip);
+    if (entry.isDirectory()) checkDeclarations(file, name, skip, body);
     if (file === skip || !entry.isFile() || entry.name !== 'SKILL.md') continue;
-    if (path.basename(folder).toLowerCase() === name || declaredName(readSkill(file)) === name) {
+    const text = readSkill(file);
+    if (path.basename(folder).toLowerCase() === name || declaredName(text) === name) {
       throw new Error('Another workspace skill already uses that name.');
+    }
+    // Only compare plain instruction files. Similar jobs still need human judgment.
+    if (body && simpleHeader.test(text) && text.replace(simpleHeader, '').trim() === body) {
+      throw new Error('These instructions already exist. Check the matching job before creating another.');
     }
   }
 }
 
-export function checkName(workspace, name, { existing = false } = {}) {
+export function checkName(workspace, name, { existing = false, draft } = {}) {
   if (!name || name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || reserved.has(name)) {
     throw new Error('Choose a short, descriptive lowercase task name with single internal hyphens.');
   }
@@ -51,7 +57,8 @@ export function checkName(workspace, name, { existing = false } = {}) {
   if (fs.readdirSync(skills).some(entry => entry.toLowerCase() === name && !(existing && entry === name))) {
     throw new Error('This skill folder is already in use.');
   }
-  checkDeclarations(skills, name, existing ? path.join(dir, 'SKILL.md') : undefined);
+  const body = draft?.replace(simpleHeader, '').trim();
+  checkDeclarations(skills, name, existing ? path.join(dir, 'SKILL.md') : undefined, body);
   const host = path.join(workspace, '.claude');
   const commands = path.join(host, 'commands');
   if (stat(host)?.isDirectory() && stat(commands)?.isDirectory() &&
@@ -62,7 +69,7 @@ export function checkName(workspace, name, { existing = false } = {}) {
 }
 
 export function checkInstructions(text, name) {
-  const header = text.match(/^---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n/);
+  const header = text.match(simpleHeader);
   if (!header || header[1] !== name) throw new Error('Use the example header and match the folder name.');
   const description = header[2].trim();
   if (!/^[\p{L}\p{N}]/u.test(description) || /:(?:\s|$)|\s#|[<>]/.test(description) || description.length > 1024) {
@@ -89,12 +96,12 @@ function hostRoots(workspace, skills) {
 }
 
 function workflow(workspace, action, name) {
-  const dir = checkName(workspace, name, { existing: action === 'check' });
+  if (action === 'create' && process.stdin.isTTY) throw new Error('Provide the reviewed Markdown on standard input.');
+  const draft = action === 'create' ? fs.readFileSync(0, 'utf8').replaceAll('\r\n', '\n') : undefined;
+  const dir = checkName(workspace, name, { existing: action === 'check', draft });
   const roots = hostRoots(workspace, path.dirname(dir));
   const file = path.join(dir, 'SKILL.md');
   if (action === 'create') {
-    if (process.stdin.isTTY) throw new Error('Provide the reviewed Markdown on standard input.');
-    const draft = fs.readFileSync(0, 'utf8').replaceAll('\r\n', '\n');
     checkInstructions(draft, name);
     // Exclusive creation also protects against a second writer between checks.
     fs.mkdirSync(dir, { mode: 0o700 });

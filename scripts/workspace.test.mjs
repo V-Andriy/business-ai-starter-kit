@@ -66,7 +66,10 @@ test('ordinary chat and both upload formats contain only the selected public ins
   const { starter, skills } = portableFiles();
   assert.ok(starter.length < 900 && !/https?:|pnpm|\.md\b/.test(starter));
   assert.equal(new Set(skills.map(job => job.name)).size, 8);
-  for (const { note } of skills) assert.ok(note.startsWith('# ') && !note.includes('description:'));
+  for (const { markdown, note } of skills) {
+    assert.ok(note.startsWith('# ') && !note.includes('description:'));
+    assert.ok(note.includes(markdown.match(/^description: (.+)$/m)[1]));
+  }
   if (['zip', 'unzip'].some(cmd => spawnSync(cmd, ['-v']).status !== 0)) {
     return t.skip('Archive verification requires zip and unzip');
   }
@@ -198,6 +201,27 @@ test('save the worked example, reuse from both paths, refine in place and restor
   fs.renameSync(path.join(root, skills, name), path.join(root, 'Retired pickup replies'));
   fs.renameSync(path.join(root, 'Retired pickup replies/SKILL.md'), path.join(root, 'Retired pickup replies/previous.md'));
   for (const host of ['.agents', '.claude']) assert.ok(!exists(root, host + '/skills/' + name));
+});
+
+test('a new name for identical instructions creates no duplicate or extra history', () => {
+  const root = fresh();
+  const first = 'compare-supplier-quotes';
+  const file = skills + '/' + first + '/SKILL.md';
+  const original = read(root, file);
+  const second = 'price-the-next-order';
+  const renamed = original.replace(first, second).replace(/^description: .+$/m, 'description: Compare delivered costs.');
+  save(root);
+  const head = git(root, 'rev-parse', 'HEAD');
+  assert.match(create(root, second, renamed.replaceAll('\n', '\r\n'), 1), /instructions already exist/);
+  assert.ok(!exists(root, skills + '/' + second));
+  assert.equal(git(root, 'status', '--porcelain'), '');
+  assert.equal(git(root, 'rev-parse', 'HEAD'), head);
+  assert.equal(read(root, file), original);
+  // A genuinely different task can refer to the same source material.
+  const distinct = '---\nname: extract-delivery-dates\ndescription: List promised delivery dates by supplier.\n---\n' +
+    'Read the current offers. Separate guaranteed dates from estimates. Flag missing dates. Do not order.';
+  create(root, 'extract-delivery-dates', distinct);
+  check(root, 'extract-delivery-dates');
 });
 
 test('a failed cache fetch and a changed origin preserve the last good checkout', () => {

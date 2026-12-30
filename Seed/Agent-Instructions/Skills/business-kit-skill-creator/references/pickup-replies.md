@@ -56,3 +56,11 @@ Next time the owner can say "Draft this week's pickup replies." If they add
 "Always include the quantity when known," revise the same workflow, check
 both known and missing quantities and keep the confirmation rule. Undoing
 that edit restores the earlier wording and leaves the replies alone.
+
+## When the owner asks to tidy up
+
+"Friday pickups" and "weekend pickups" might use the same check. Try both
+with fresh orders. If weekends also need the baker's sign-off, preserve
+that distinction. Keep a scheduled weekend job in place until its use is
+verified. A general preference for shorter messages belongs in the owner's
+profile. Neither another day nor another customer needs a new skill.

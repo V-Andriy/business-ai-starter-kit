@@ -23,6 +23,14 @@ Keep that note and paste it with new numbers in any chat. Say "Just this
 order" for a one-time change, "From now on" for a lasting change or "Undo
 the last change." If there is no saved copy, keep the previous note.
 
+Still deciding about this order? Ask "Give me a clean handoff for a new
+chat." A handoff carries the open question. A reusable routine leaves the
+old decision behind. Check the note yourself before sharing it.
+
+> I'm choosing between two offers. The first is cheaper before delivery.
+> Check whether its fee reverses the choice. I'll supply both totals and
+> the new delivery charge. Show the difference and leave ordering to me.
+
 ## What each app can keep
 
 These routes follow the vendors' documentation reviewed December 29, 2026.

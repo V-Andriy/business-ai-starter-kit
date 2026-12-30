@@ -28,12 +28,11 @@ Use Project Orchestrator only for work that needs it.
 
 ## Save And Reuse Work
 
-For "save what we just did", "what could be easier?", "change this every
-time", inspecting or undoing a routine, use the local
-[Skill Creator](Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md)
-and its [saving procedure](Agent-Instructions/Skills/business-kit-skill-creator/references/local-workspace.md).
-One successful example is enough. Handle the setup without asking the owner
-to write prompts, choose models or name files.
+For "save what we just did", "what could be easier?", "simplify my routines"
+or a request to inspect, change or undo a job, use the local
+[Skill Creator](Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md).
+Open the [saving procedure](Agent-Instructions/Skills/business-kit-skill-creator/references/local-workspace.md)
+only for a local change. Handle prompts, names and files for the owner.
 
 For "do it again", use the matching job with today's inputs. Resolve a real
 ambiguity by asking which result they want. A rerun changes no instructions.
@@ -87,7 +86,8 @@ the live workspace or refresh the snapshot automatically.
 
 Explain only what the owner needs to proceed. For a different app or a
 blocked feature, use [AI Tool Learner](Agent-Instructions/Skills/AI-Tool-Learner/SKILL.md).
-The kit sends no telemetry or background reports. Offer
-[feedback](Agent-Instructions/Skills/Kit-Feedback/SKILL.md) only when useful.
+The kit sends no telemetry or background reports. Use
+[Kit Feedback](Agent-Instructions/Skills/Kit-Feedback/SKILL.md) for feedback
+about the kit. A correction to the owner's work stays with that work.
 Optional help is available on [LinkedIn](https://www.linkedin.com/in/andrii-veselov/)
 or [scalebound.app](https://scalebound.app).

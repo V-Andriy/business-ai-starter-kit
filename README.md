@@ -46,6 +46,13 @@ confirmed his requested time of Saturday at 10."
 You can ask "What does this check?", "Always include the quantity when we
 know it" or "Undo that change." The order and earlier replies stay intact.
 
+## Keep it simple
+
+Say "Just this order" for an exception. Say "Keep all my replies short"
+for a general preference. Neither needs a new routine. When two jobs start
+to look alike, ask "What could we combine?" The AI shows what would change
+and checks that both requests would still work. You decide what to keep.
+
 ## Keep your work in a private folder
 
 For local history and shared skills, open an empty folder in Codex or Claude

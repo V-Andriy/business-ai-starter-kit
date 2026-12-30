@@ -1,30 +1,22 @@
 ---
 name: business-writing
-description: Use when the user wants a business email, proposal, sales draft, customer message, or an edit for a defined audience.
+description: Draft or edit an email, proposal or customer message. Skip deciding which estimates need a follow-up.
 ---
 
-# Business Writing
+# Business writing
 
-## First Output
+Give the owner a draft they can review now. Match the reader, channel and
+owner's voice. Lead with what the reader needs and make the next step clear.
 
-Deliver a usable draft early, using the audience, purpose, and source material provided. A one-off draft can stay in the conversation or one requested file.
+Use the supplied terms. A request, estimate or tentative date is not a
+commitment. Keep unknown prices, timing and scope open. Ask only about
+gaps that could change a promise, claim or disclosure.
 
-## Clarify Only What Matters
+## Before handing it over
 
-Identify the recipient, desired action, tone, channel, and length. Use a sensible default when these are clear from context. Ask when uncertainty changes a promise, price, claim, or sensitive disclosure.
+Check names, figures, dates, links and claims. Leave private notes, margins
+and unapproved concessions out of the draft. Never invent proof or urgency.
 
-## Draft
-
-Lead with the reader's need and a concrete point. Use plain language, specific evidence, and one clear next action. Preserve the user's voice. Avoid inflated claims, false urgency, invented testimonials, or unsupported guarantees.
-
-## Sales And Proposals
-
-Separate confirmed scope and terms from placeholders. Mark missing prices, dates, responsibilities, and approval conditions. Do not invent customer facts or imply agreement. Keep internal negotiation notes outside the external draft.
-
-## Quality Check
-
-Check names, numbers, dates, links, factual claims, and the requested action. Remove sensitive material not approved for this audience. For revisions, explain only material changes or unresolved questions; do not supply multiple variants unless they help a real choice.
-
-## Boundary
-
-Return the draft for review. Ask before sending, publishing, uploading or contacting anyone.
+Keep questions for the owner separate from the message. Give one version
+unless alternatives would help a decision. Leave sending, uploading and
+publishing for explicit approval.

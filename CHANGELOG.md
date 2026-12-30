@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Distinguish today's correction, a general preference and a reusable job. Review overlapping routines before combining them. Keep scheduled work and later edits intact.
+- Shorten the chat starter and business skills. Keep each job's scope in its chat note. Block duplicate plain instructions saved under a new name.
+- Keep feedback and cloud backup out of the first job. Support a short handoff to another chat without transferring the workspace.
+
 - Start in any chat with a short message. Prepare eight standalone jobs and skills as chat notes or individual Microsoft Copilot and Claude uploads.
 - Add daily prioritization, delivered-cost comparisons and follow-up drafts for outstanding estimates.
 - Use native sign-in where available. New workspaces omit the credential inventory and vault skill. Preserve existing storage, local safety checks and custom rules on upgrade.

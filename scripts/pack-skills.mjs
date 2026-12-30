@@ -29,7 +29,11 @@ export function portableFiles() {
     if (markdown.length >= 20000 || /\]\(|Agent-Instructions|AGENTS\.md|\bpnpm\b|\.mjs\b/.test(markdown)) {
       throw new Error('Keep the portable skill self-contained: ' + name);
     }
-    return { name, markdown, note: markdown.slice(markdown.indexOf('\n---\n') + 5).trim() + '\n' };
+    // A chat has no skill picker. Keep the scope and exclusions with the job.
+    const scope = markdown.match(/^description: (.+)$/m)[1];
+    const body = markdown.slice(markdown.indexOf('\n---\n') + 5).trim();
+    const note = body.replace(/^# .+$/m, title => title + '\n\n' + scope) + '\n';
+    return { name, markdown, note };
   });
   return { starter, skills };
 }

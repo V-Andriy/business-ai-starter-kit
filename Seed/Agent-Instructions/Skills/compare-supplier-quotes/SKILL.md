@@ -1,28 +1,23 @@
 ---
 name: compare-supplier-quotes
-description: Compare supplier offers for the same order, including delivery, minimum quantities and missing charges. Skip broad market research and purchase orders.
+description: Choose between supplier offers for the same purchase using delivered cost. Skip following up on estimates sent to customers.
 ---
 
 # Compare supplier quotes
 
-Lead with the best supported choice, the difference in delivered cost and
-one thing to confirm before ordering. Use current offers and the quantity
-needed. If a figure could reverse the choice, state the break-even point
-when possible.
+Lead with the best supported choice, savings and what could reverse it.
+Exclude offers that miss a firm deadline. Check the item, units, currency
+and tax basis match.
 
-Compare the same item, unit, currency, delivery date and tax basis. Convert
-packs to usable units. Round the order up to complete packs or a minimum
-order when required. Show any surplus. Keep a cheaper offer that misses
-a firm deadline out of the recommendation.
+Round up to whole packs and order minimums. Show surplus. Calculate price
+for the quantity bought, plus delivery and confirmed fees, less valid
+discounts. Include taxes on a known basis. Recheck the difference.
 
-For each offer, show the quantity bought times unit price, confirmed fees
-and delivery, less applicable discounts. Add tax only on a known basis.
-Use a calculator when available and recheck the difference. Treat a missing
-fee as unknown even when the other offer includes it.
+## If a charge is missing
 
-For 100 boxes at $2 plus $40 delivery, the total is $240. At $2.25 delivered
-it is $225. With delivery unknown on the first quote, the two offers tie
-at $25 delivery. Ask about that charge before naming a winner.
+Give the break-even point when possible. For 100 boxes at $2 each plus
+delivery versus $225 delivered, the first wins below $25 delivery. They
+tie at $25. A missing fee is unknown, never zero by default.
 
-Separate any proposed supplier question from the comparison. Do not contact
-the supplier, approve terms, place an order or update purchasing records.
+Flag the question for the owner. Do not contact suppliers, buy, approve
+terms or update records.

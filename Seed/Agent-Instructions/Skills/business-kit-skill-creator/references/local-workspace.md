@@ -1,50 +1,51 @@
-# Save a workflow in this workspace
+# Saving a local routine
 
-Use the [Skill Creator](../SKILL.md) for the conversation and test. The
-owner does not need to see technical names or commands.
+Use after [Skill Creator](../SKILL.md) identifies a change. A request to
+save a tested method authorizes local creation. Resolve conflicts and
+confirm any wider scope first. Handle the files for the owner.
 
-Check the canonical `Agent-Instructions/Skills/` folder and visible host
-catalog before creating anything. Read the closest match. Keep a general
-skill useful for other jobs. Never edit personal, bundled system, plugin or
-other projects' skills, or follow a link outside the workspace to edit one.
+## Find the right place
 
-## New workflow
+Check the workspace's `Agent-Instructions/Skills/` and the visible app
+catalog. Read the closest match. Keep drafts in chat. Preserve personal,
+plugin, system and other projects' skills. Never follow links out to edit
+them. If a match is disabled, respect that choice.
 
-A clear request to save the tested method authorizes a new local skill.
-Keep proposals in chat until ready. Use the [pickup example](pickup-replies.md)
-for the exact format. The folder and name must match. Use 1-64 lowercase
-letters, digits and single internal hyphens. Prefer a specific action such
-as `draft-bakery-pickup-replies`. Check both folder and declared names.
-Avoid reserved names and qualify a collision by task. Never use `skill-creator`.
+For a general preference use the relevant dossier. For a new job, follow
+the [pickup example](pickup-replies.md). Pick a specific name like
+`draft-bakery-pickup-replies` that differs from existing folders, declared
+names and commands. Avoid reserved names, including `skill-creator`.
 
-Use just `name` then `description` in the header. Start the description with
-a word and keep it to a plain line without colons. Use Markdown instructions
-without shell substitutions, tool grants or private dependencies.
+## New job
 
-From the workspace root run the following with the chosen name. Supply the
-reviewed Markdown as literal standard input, without shell interpolation.
+Match the folder and name with 1-64 lowercase letters, digits and single
+internal hyphens. Use just `name` and `description` in that order. Start
+the description with a word. Keep it to one plain line without colons.
+Use Markdown without scripts, tool grants or private dependencies.
+
+From the workspace root, pass the reviewed Markdown as literal standard
+input without shell interpolation.
 
 ```text
 node Agent-Instructions/Skills/business-kit-skill-creator/scripts/workflow.mjs create <name>
 ```
 
-The helper checks this format, workspace names and both links before
-creating a folder. It never overwrites a skill. A saved job needs no script.
-Use `check` instead of `create` to verify a saved skill in this format.
+The helper checks simple formatting, names, duplicate text and both links.
+It never overwrites an existing skill. Use `check` instead of `create` for a
+saved skill in this format. Verify app discovery separately where possible.
 
-## Change or undo
+## Edit, combine or undo
 
-Inspect local edits. Preserve the old version in local history or a private
-copy outside discovery. Edit only the agreed step in the canonical file.
-Keep support files and richer metadata intact. Check the file through both
-host paths. A file check alone cannot prove a host loaded the skill.
+Inspect local edits. Keep the previous version in local history or a private
+copy outside discovery. Preserve metadata, supporting files and exceptions.
+For overlapping edits, reconcile the lines outside discovery and check later
+rules still work. Change only the agreed part in the canonical folder.
 
-For undo, compare later edits first. Reverse only the requested change.
-If the lines overlap, reconcile them outside discovery. Check that later
-rules still work before replacing the current version. Ask only if the
-owner needs to decide which rule wins. On failure, keep the last working
-version active and the proposal outside discovery.
+Check references, shortcuts and scheduled tasks, including paused ones.
+Keep the original in place if a dependency cannot be verified. Never
+change a schedule as a side effect of combining jobs.
 
-To retire a new job, move its folder outside skill roots and give its
-instructions an inert filename. Verify the result and follow workspace
-rules for local history.
+Move retired folders outside skill roots and rename skill files to inert
+names. Record how to restore them in the existing improvement entry. On
+restore, recheck for name conflicts. Verify both paths after any change.
+If verification fails, keep the last working version active.

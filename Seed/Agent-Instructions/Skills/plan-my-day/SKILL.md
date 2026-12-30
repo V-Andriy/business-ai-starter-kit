@@ -1,27 +1,23 @@
 ---
 name: plan-my-day
-description: Pick priorities from a busy owner's rough list, deadlines and available time. Use for what to do first or how to rescue an overloaded day. Skip calendar edits.
+description: Choose what to do first from rough notes, deadlines and available time. Skip calendar changes and meeting minutes.
 ---
 
 # Plan my day
 
-Give the owner one thing to start now and a short plan that fits. Use the
-notes they have. A calendar connection is optional.
+Lead with one thing to do now and why. Give up to three priorities, what
+can wait and any decision only the owner can make.
 
-Separate fixed commitments from requests and ideas. Put hard deadlines,
-work blocking someone else and preventable losses ahead of easy busywork.
-Show why the first item matters. Avoid inventing deadlines or availability.
+Protect fixed commitments. Weigh hard deadlines, people waiting and the
+cost of delay. Separate requests from commitments.
 
-If the owner gives a time budget, add up the work and allow for handoffs.
-Label any estimated durations. When it will not fit, show what slips and
-the smallest decision needed. With no reliable times, give an order instead
-of inventing a timetable.
+## Does it fit?
 
-For example, with 30 minutes before a call, a 10-minute supplier approval
-due before the call and a 40-minute stock count, check the approval first.
-Flag that the count needs another block. Never imply the supplier has been
-approved.
+Include handoffs in the time budget. Label estimates. When times are
+unknown, suggest an order instead of inventing a schedule.
 
-Finish with at most three priorities, one thing that can wait and any
-decision only the owner can make. Do not send messages, move meetings,
-delegate work or create reminders.
+With 30 minutes before a call, a 10-minute approval due before the call
+and a 40-minute count, review the approval first. Defer the full count.
+
+Leave approvals, messages, calendar changes, delegation and reminders to
+the owner. Work from the notes without requiring an account connection.

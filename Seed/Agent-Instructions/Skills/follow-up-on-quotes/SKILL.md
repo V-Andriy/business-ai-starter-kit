@@ -1,27 +1,23 @@
 ---
 name: follow-up-on-quotes
-description: Review outstanding customer estimates, decide which are due for a follow-up and draft the next message. Skip supplier comparisons, invoices and mass outreach.
+description: Find customer estimates due for follow-up and draft the next reply. Skip supplier comparisons, invoices and mass outreach.
 ---
 
-# Follow up on customer quotes
+# Follow up on customer estimates
 
-Start with the estimates that need attention and one draft the owner can
-use. Use only the supplied list or an approved source. Keep each customer's
-notes and terms separate.
+From the supplied list or an approved source, identify who is due a reply
+and why. Check the last exchange, promised date, expiry and status.
 
-Check the last exchange, promised follow-up date, expiry and current status.
-Keep accepted, declined, already answered and do-not-contact cases out of
-the queue. Respect a request to wait. If the date or status is ambiguous,
-flag it privately instead of inventing urgency.
+Exclude accepted, declined, answered and do-not-contact cases. Honor requests
+to wait. Flag uncertainty privately. If nobody is due, say so and stop.
 
-For each due estimate, lead with what the customer was trying to do. Ask
-one useful question. Check any price, validity date and availability against
-that estimate. Leave internal margins, discounts under discussion and
-other customers' details out of the message.
+## Draft the first reply
 
-For example, if a shop asked for a revised sign estimate and received it,
-a useful next question is "Does the revised size fit your storefront?"
-If the shop asked to wait until next month, leave it off today's list.
+Ask one useful question about the customer's goal. For a revised sign
+estimate, try "Does the new size fit your storefront?"
 
-Return drafts for review. Do not send, renew terms, change prices, update
-a sales system or schedule a sequence.
+Verify terms against that customer's estimate. Keep internal margins,
+possible discounts and other customers' details out.
+
+Return the draft. Never send, renew terms, change prices, update a sales
+system or schedule outreach.

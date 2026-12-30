@@ -34,6 +34,11 @@ or improve it with your approval. You can change your mind.
 - "From now on, include the quantity if we know it."
 - "Undo that last change. Keep today's drafts."
 - "What have I taught you? Show me one thing we could make easier."
+- "Do any of my routines do the same job? Show me before combining them."
+
+"Keep my replies short" is a preference. "Include a delivery deadline when
+comparing suppliers" changes the existing comparison. Neither needs another
+skill. Say "Just this order" to keep a correction temporary.
 
 A saved routine waits for you to ask. It never gives permission to send a
 message, spend money or start a weekly run.

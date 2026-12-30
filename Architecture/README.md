@@ -30,7 +30,7 @@ update the implementation deliberately. Do not leave the flow ambiguous.
 - [Repository Responsibilities](repository-responsibilities.md) - public source repo versus private user workspace ownership and copy/cache boundaries.
 - [Installed Workspace Model](installed-workspace-model.md) - files and folders expected in the private workspace after setup.
 - [First Setup Flow](first-setup-flow.md) - install, source-cache, essential checks, brief required onboarding, weekly maintenance, and a useful output.
-- [Improving a routine](self-improvement-loop.md) - one-time corrections, lasting changes, weekly suggestions and undo.
+- [Improving a routine](self-improvement-loop.md) - corrections, owner checks and design choices from other business kits.
 - [Templates Flow](templates-flow.md) - optional startup hook and future project/app template boundaries.
 - [Update And Migration Flow](update-and-migration-flow.md) - source cache refresh, recovery, ownership classification, approval, scan, local commit, and logging.
 - [Safety Gates](safety-gates.md) - actions that require approval, secret handling, scanner use, and audit logging.

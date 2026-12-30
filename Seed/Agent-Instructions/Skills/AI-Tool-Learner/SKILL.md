@@ -29,11 +29,14 @@ for new access just to try the kit.
 
 ## Switching tools
 
-Use the owner's plain-language description of the job first. If they want
-to transfer a routine, prepare just its instructions without examples from
-real customers. Explain what the receiving service will store. Get approval
-before any upload. Never transfer the workspace, credentials, history or
-account approvals. For an approved cross-project profile use the separate
+For "help me continue in another chat", offer a short note to review. Give
+the goal, the rule to keep, the open decision and what to supply next.
+For a reusable routine, leave out this case's result. Use blanks instead
+of business details. Never carry over permissions.
+
+Explain what the receiving service will store. Get approval before any
+upload. Never transfer the workspace, credentials or chat history. For an
+approved cross-project profile use the separate
 [portable context workflow](../portable-workspace-context/SKILL.md).
 
 Check the destination with a fictional case. If it cannot import a routine,
