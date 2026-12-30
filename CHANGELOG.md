@@ -2,19 +2,62 @@
 
 ## Unreleased
 
-- Added optional portable context with exact-preview approvals, managed snapshots, explicit-invocation consumers, multi-workspace aliases, and manual Cowork packaging.
-- Added bounded delegation ownership, isolated worktree guidance, evidence review, and sequential fallback while retaining the single-agent default.
+## 0.2.0 - 2026-12-29
 
-- Simplified canonical workspace rules and context loading; one agent and current model settings are the default.
-- Kept brief first-time business onboarding and profile confirmation required, with an early useful output and optional assistant naming.
-- Reduced heartbeat to one small weekly setup schedule, with verified host support or a documented manual fallback; unchanged state creates no logs.
-- Reduced project scaffolding to a brief for ongoing work; additional trackers are optional.
-- Added four focused business workflows for research, writing, meeting actions, and procedures.
-- Limited the optional startup hook to bounded metadata and pointers; added isolated context-helper checks.
-- Removed home-session scans from the activity gate and documented its limits.
-- Scoped secret scanning to changed files and relevant checkpoints; pre-commit checks staged content once and full scans are explicit audits.
-- Clarified Codex and Claude Code pairing without assuming Cowork compatibility.
-- Added a source-backed model/skill review and manual acceptance scenarios.
+Start with one job in [any chat](Install.md). When the result looks right,
+say "Save what we just did so I can run it again next week."
+
+### If you already use the kit
+
+Open the same private workspace and use the [update message](README.md#coming-back).
+The September updater can move the previous copy if a download fails.
+Use a separate copy for the first review. You can [add Skill Creator separately](Seed/Agent-Instructions/Skills/Update-Review/SKILL.md#add-skill-creator-to-an-older-workspace).
+Keep your skills, drafts, local rules, sign-in records and completed setup.
+Never copy the whole starter folder over your workspace. Downloading the
+latest source installs nothing. Review changes and record what you accept.
+
+### New since the September update
+
+- Get a draft before profile questions. Resume unfinished setup where you
+  left off. Try a fictional order without connecting any accounts.
+- Plan the day, compare delivered supplier costs or draft follow-ups for
+  outstanding estimates. The kit includes [eight portable skills](INDEX.md)
+  as source files. The [app guide](Architecture/agent-apps.md) covers chat
+  notes, how to prepare Microsoft Copilot and Claude uploads, and when a
+  local workspace is available.
+- [Skill Creator](Seed/Agent-Instructions/Skills/business-kit-skill-creator/SKILL.md)
+  learns from corrections, checks for an existing job and tries a second
+  example. Keep one-time exceptions separate from preferences. Review,
+  improve, combine or undo routines without granting permission to send,
+  spend or schedule.
+- Use the app's sign-in when available. New workspaces omit the Secrets
+  Vault skill and inventory. Keep existing records in place. Local secret
+  checks remain active.
+
+### Fixes for local workspaces
+
+- Setup checks hidden files and refuses to replace occupied skill paths or
+  custom hooks. The 0.2.0 updater keeps the working copy if a fetch fails.
+- The local skill helper catches conflicting names, duplicate instructions
+  and unresolved edits. The optional profile no longer appears as an extra
+  skill before installation. Upgrade its asset and packaging helper together.
+- Offline checks covered local discovery in Codex and Claude Code. Account
+  imports, automatic selection and scheduling still need live verification.
+
+### Earlier changes included in 0.2.0
+
+- [September](https://github.com/V-Andriy/business-ai-starter-kit/pull/7)
+  introduced business writing, meeting actions, research and staff checklists,
+  a shorter project brief and one weekly review with a manual fallback.
+  Startup loads less context. Routine checks scan changed material and the
+  commit hook scans the staged snapshot once.
+- [July](https://github.com/V-Andriy/business-ai-starter-kit/pull/6)
+  added an optional, separately approved profile for other projects and
+  delegation with explicit scope. One agent remains the default.
+- [June](https://github.com/V-Andriy/business-ai-starter-kit/pull/5)
+  added shared local rules and skills for Codex and Claude Code. Earlier
+  updates introduced the optional startup hook, cloud sync warnings and
+  Node.js helpers in place of Python.
 
 ## 0.1.0
 

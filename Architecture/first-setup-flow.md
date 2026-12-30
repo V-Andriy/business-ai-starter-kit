@@ -1,32 +1,33 @@
-# First Setup Flow
+# First visit or return
 
-Install preserves existing files. Brief onboarding, confirmed context, and weekly maintenance setup are required; a useful draft can be delivered along the way.
+The owner can get a draft while setup is unfinished. The public installer
+checks for an existing workspace before considering a copy.
 
 ```mermaid
 sequenceDiagram
-  participant User
+  participant Owner
   participant Agent
   participant Workspace
-  User->>Agent: Request installation
-  Agent->>Workspace: Inspect target folder
-  alt Non-empty or unclear folder
-    Agent->>User: Ask for safe location or explicit overwrite approval
+  Owner->>Agent: Open a folder and ask for help
+  Agent->>Workspace: Inspect folder, hidden entries and sync risk
+  alt Existing kit
+    Agent->>Workspace: Read installed rules and relevant handoff
+    Agent->>Owner: Continue current job or review a requested update
+  else Unrelated files or unclear destination
+    Agent->>Owner: Offer a separate empty folder and wait for approval
+  else Confirmed empty folder
+    Agent->>Workspace: Copy tracked Seed files from reviewed source
+    Agent->>Workspace: Read installed instructions
+    Agent->>Owner: Deliver first result or ask for the crucial missing input
   end
-  Agent->>Workspace: Copy Seed including hidden files
-  Agent->>Workspace: Verify local tools, Git, scanner, skills links, ignored cache
-  Agent->>User: Report actual results or concrete blockers
-  Agent->>User: Deliver requested draft or ask what would help today
-  rect rgb(245, 245, 245)
-    Agent->>User: Collect missing business context and confirm short profile
-    Agent->>Workspace: Save only confirmed useful context
-  end
-  Agent->>User: Confirm weekly timing, timezone, scope, and host consent
-  Agent->>Workspace: Verify weekly schedule or record blocker and manual fallback
-  opt User requests an optional capability
-    Agent->>User: Confirm scope and consequences
-    Agent->>Workspace: Configure approved hook or backup
+  opt New or unfinished setup in a verified workspace
+    Agent->>Workspace: Check local tools, history, hook, skills and ignored cache
+    Agent->>Owner: Confirm short profile from the job
+    Agent->>Owner: Explain weekly check and ask before scheduling
+    Agent->>Workspace: Verify local schedule or record manual fallback
+    Agent->>Workspace: Close completed setup or keep unfinished steps
   end
 ```
 
-See [workspace rules](../Seed/AGENTS.md) for canonical behavior and the
-[architecture index](README.md) for related flows.
+See [Install](../Install.md) for the external handoff and
+[Setup Plan](../Seed/Agent-Instructions/Setup-Plan.md) for the private checklist.

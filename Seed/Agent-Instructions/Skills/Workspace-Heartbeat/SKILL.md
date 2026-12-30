@@ -1,117 +1,63 @@
 ---
 name: workspace-heartbeat
-description: Use to configure and run the required small weekly workspace maintenance check, or a requested manual review.
+description: Set up the weekly workspace check, change its schedule or run a manual review. Skip project execution and changes to saved routines.
 ---
 
-# Workspace Heartbeat
+# Workspace check
 
-Keep maintenance narrow and useful. First-time setup includes one small weekly
-check. Configure it through the actual host scheduler after confirming timing
-and required consent; use a documented manual weekly fallback if unavailable.
-Follow `../../../AGENTS.md` for safety, local history, and context handling.
+For a manual request, check only the requested issue or folder. Skip setup.
+For a scheduled run, use the saved scope. Work with one agent and the
+current settings. Never treat silence as authorization.
 
-## Choose The Scope
+## Review
 
-For a manual request, identify the issue or folder the user wants checked.
-The setup schedule runs once weekly and covers local workspace continuity:
-actionable inbox changes, stale ongoing-work pointers, and confirmed context
-that needs a small correction. Confirm day/time, timezone, and host consent.
-Explain how to pause it and that AI runs consume the
-host's usage allowance or credits; a local activity gate inside an AI run does
-not prevent the cost of starting that run.
+1. Check relevant handoffs, active work pointers and confirmed context.
+   Inspect local status when files matter. Use `pnpm heartbeat:gate` only
+   as a hint. A quiet result can miss committed work or a deadline.
+2. Within scope, repair a stale pointer, combine duplicate handoffs without
+   losing details or record a confirmed lesson once. Verify the source.
+   Leave unanswered decisions open. Avoid reading unrelated history.
+3. If one recurring correction stands out, show a before and after example
+   for review. The owner can ask [Skill Creator](../business-kit-skill-creator/SKILL.md)
+   to apply it later. Never rewrite a routine during maintenance.
 
-Use the current configured model and settings unless the user requests a
-change. Do not increase the cadence or expand the scope without approval.
-Check for an existing matching automation before creating one.
-Use the host's supported scheduling tool and verify the saved configuration.
-Record the verified id, scope, timezone, and next run in `Agent-State.md`; log
-setup once. If the host cannot schedule it or consent is withheld, record the
-blocker and manual weekly fallback. Do not claim an automation was created.
+Leave other repositories untouched. Verify their status before reporting it.
+Keep external research, new connections, project execution and instruction
+edits out of a general review. Never export, refresh or manage a
+portable snapshot. Flag a verified stale copy for separate review.
 
-A general maintenance request does not authorize project execution, external
-research, account connections, or instruction rewrites. Keep those outside
-the run unless explicitly included in the approved scope.
+## Finish
 
-Never prepare, install, refresh, package, remove, or broaden portable context
-from maintenance. If verified evidence shows a stale snapshot, leave one
-proposal for the next live conversation and its exact-preview approval.
-Use one agent; routine weekly maintenance does not authorize worker teams.
+No change means no writes, logs, commits or scheduled notifications. For a
+manual check, report what you found. An old question or review log alone
+does not justify more work.
 
-## Smallest Useful Check
+For a meaningful change, verify and save under the [workspace rules](../../../AGENTS.md).
+Use one short entry in `Automation-Log.md`. A new decision or blocker goes
+in the inbox with a pointer to the work. Notify only when useful. A scheduled
+message does not prove the owner saw it.
 
-1. Read the approved scope and the relevant status or source only.
-2. Inspect `git status --short` when file changes matter to the review.
-3. Use `pnpm heartbeat:gate` if an activity snapshot will help choose which
-   files need inspection. It is an activity hint, not a complete activity record
-   or an AI billing control. A false `needs_deep_review` does not override an
-   explicit request or due deadline; clean commits may still need scoped review.
-4. Read only changed or relevant sections. Do not load every dossier, log,
-   project, or chat history for a routine check.
-5. Stop when there is no meaningful new evidence or actionable change.
+## Configure or change a schedule
 
-Old unanswered decisions are not new activity. Logs created by maintenance
-are not a reason to launch another broad review. Do not browse for something
-to report or invent improvements to justify a run.
+At setup, check for an existing matching schedule and a persistent scheduler
+that can work in this private folder. A session timer or a cloud job without
+these files cannot do that. Never upload the workspace or widen permissions.
 
-## Allowed Work
+Explain the weekly scope, how to pause, any need to keep the app or computer
+open and the cost in plan usage or credits. A check inside an AI run cannot
+prevent the cost of starting it. If unavailable or declined, record the
+reason and manual alternative. Skip timing questions.
 
-Within the approved scope, a review may:
-
-- correct a stale pointer or status using verified evidence
-- consolidate duplicate handoffs without losing their source detail
-- capture a confirmed preference or lesson in its owning file
-- identify a concrete blocker or changed decision for the user
-
-Change only the owning file. Avoid copying the same status into dossiers,
-focus, threads, logs, and project trackers. Use project pointers when enough.
-Do not close work merely because the user has not answered. Mark it waiting
-or paused; close only when complete or abandoned by the user.
-
-For related repositories, verify their current state before reporting a
-pending action. Do not modify those repositories under a workspace review.
-Use strong evidence for any approved durable instruction edit: an explicit
-correction, repeated observed problem, or verified documentation.
-
-## No Change Means No Write
-
-When nothing meaningful changed:
-
-- write no automation log, inbox item, status refresh, or commit
-- send no routine notification from a scheduled run
-- stop; for a manual review, report the requested findings, including unchanged
-  pending items when relevant. Say no action is needed only after verifying it
-
-For a meaningful change, keep one compact audit entry in `Automation-Log.md`
-with the result and relevant file pointer. Use `Improvement-Log.md` instead
-for a substantive skill improvement; do not duplicate the narrative.
-Follow the root Git rules for a completed local maintenance batch. Secret
-scanning follows `../Secrets-Vault/SKILL.md`; read-only reviews and unchanged
-runs do not trigger a scan.
-
-## User Handoff
-
-Put a new decision, failure, or required action in `Agent-Instructions/Inbox.md`
-with enough context to explain why it matters and a link to details.
-Keep unchanged questions untouched. Do not repeatedly notify the user.
-An automation chat does not prove the user saw the handoff. Move it to
-`Outbox.md` only after resolution or an explicitly recorded stale outcome.
-
-Never infer permission from an unattended user being unavailable. Stop before
-an action outside the saved authorization and record the needed decision.
-
-## Scheduling Prompt
-
-Adapt this to the approved scope; leave schedule and model in the tool config:
+With consent, confirm day, time and timezone. Configure one weekly review
+through the host. Adapt this instruction to the agreed scope.
 
 ```text
-Review [approved scope] for [specific meaningful change]. Follow
-Agent-Instructions/Skills/Workspace-Heartbeat/SKILL.md. Read only the context
-needed for this check. Make only the approved local maintenance changes.
-Stay quiet and write nothing when the state is unchanged or non-actionable.
-Notify only on a meaningful change, completion, failure, or required user
-action, and save an actionable Inbox.md handoff when needed.
+Check [approved scope] for [specific change]. Follow
+Agent-Instructions/Skills/Workspace-Heartbeat/SKILL.md.
+Leave unchanged work alone. Flag only new issues that need attention.
 ```
 
-To disable or change a schedule, use its recorded id and verify the resulting
-state. Do not delete unrelated automations or treat manual review as consent
-to create a recurring schedule.
+Verify the saved ID, scope, timezone and next run in the host before
+recording them in `Agent-State.md`. Log setup once. Change or stop only
+the identified schedule on request and verify the result. No broader scope
+or higher frequency without approval.

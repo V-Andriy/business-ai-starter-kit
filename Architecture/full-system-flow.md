@@ -5,16 +5,21 @@ The public source and private workspace remain separate. Each task loads only th
 ```mermaid
 flowchart TD
   Public["Public source repo"] --> Install["Install.md folder checks"]
-  Install --> Seed["Copy Seed to private workspace"]
+  Install -- "Confirmed empty folder" --> Seed["Copy tracked Seed files"]
+  Install -- "Existing kit" --> Request
   Seed --> Safety["Local tools, Git, scanner, skills links"]
-  Safety --> Onboard["Brief required onboarding and confirmed profile"]
+  Seed --> Work["Useful first output"]
+  Work --> Onboard["Confirm short profile"]
+  Safety --> Onboard
   Onboard --> Weekly["One verified weekly schedule or documented manual fallback"]
-  Weekly --> Work["Useful first output"]
   Work --> Request{"Current request"}
   Request -- "One-off" --> Draft["Answer or draft"]
+  Request -- "Save or refine a job" --> Skill["Find match, try a second case and verify local skill"]
+  Request -- "Repeat" --> Rerun["Use saved method with new inputs and current approvals"]
+  Rerun --> Draft
   Request -- "Ongoing" --> Brief["Project brief and output"]
   Request -- "Portable context" --> Bridge["Exact preview and approval for snapshot only"]
-  Request -- "Credentials" --> Secrets["Secrets Vault skill"]
+  Request -- "Credentials" --> Secrets["Native sign-in or redacted input"]
   Request -- "Update" --> Update["Review relevant source changes"]
   Request -- "Maintenance" --> Manual["Scoped manual check"]
   Weekly --> Manual

@@ -1,7 +1,7 @@
 # Safety Gates
 
-This diagram defines when the agent can proceed, when it must ask, and how
-secrets are routed through the separate secret-handling model.
+This diagram shows when to ask and how to handle access without collecting
+passwords or keys.
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,7 @@ flowchart TD
   LowRiskLog -- "No" --> Done["Done"]
 
   Risk -- "Yes" --> TriggerType{"Trigger type"}
-  TriggerType -- "Secret or credential" --> SecretsSkill["Use Secrets-Vault skill"]
+  TriggerType -- "Secret or credential" --> SecretsSkill["Check existing approved connection"]
   TriggerType -- "Private or sensitive context leaving workspace" --> Explain["Explain practical consequence"]
   TriggerType -- "Publishing, deploy, email, post, share" --> Explain
   TriggerType -- "Paid service or signup" --> Explain
@@ -22,13 +22,9 @@ flowchart TD
   TriggerType -- "Project-specific autonomous execution" --> Explain
   TriggerType -- "Change AGENTS, privacy, secret behavior, or communication preference" --> Explain
 
-  SecretsSkill --> SecretStorage{"Where should raw value live?"}
-  SecretStorage -- "Experiment or local fallback" --> Env["Ignored local .env"]
-  SecretStorage -- "Real business, production, team, payments, customer data" --> Vault["Recommend managed vault such as Doppler"]
-  Env --> Metadata["Write only metadata and placeholders to Secrets-Vault.md"]
-  Vault --> Metadata
-  Metadata --> Scanner["Secrets Vault checkpoint: staged hook once or relevant unverified handoff material"]
-  Scanner --> Explain
+  SecretsSkill --> Access["Ask before a new sign-in or work from a redacted excerpt"]
+  Access --> Explain
+  Scanner["Review actual payload and apply relevant local checks"] --> Explain
   PortablePreview --> Scanner
 
   Explain --> Approval["Ask for explicit user approval"]

@@ -8,9 +8,9 @@ This file is for agents and contributors developing or inspecting this public re
 
 Business AI Starter Kit is a starter system for creating private local AI workspaces for non-technical business users. It supports Codex and Claude Code from one shared workspace: `AGENTS.md` is the canonical instruction file (read by Codex) and `CLAUDE.md` imports it (read by Claude Code). Skills are shared from `Agent-Instructions/Skills/` via `.agents/skills` and `.claude/skills` symlinks.
 
-The public repo has three important areas:
+The public repo has these main areas:
 
-- `Install.md` - short external instruction users can paste into Codex.
+- `Install.md` - shared chat starter and the only external handoff for local setup.
 - `Seed/` - ready-to-copy files for the user's private workspace.
 - `Templates/` - reserved for future project, app, and skill templates.
 - `Seed/Scripts/` - helper scripts copied into the user workspace for secret scanning, Git hook setup, heartbeat checks, and source-cache updates.
@@ -20,7 +20,7 @@ When studying the repo:
 
 - Start with `README.md`, `INDEX.md`, `Install.md`, and `Seed/AGENTS.md`.
 - Read `Seed/AGENTS.md` to understand the private workspace behavior users receive.
-- Read `Seed/Agent-Instructions/Skills/Secrets-Vault/SKILL.md` before reviewing anything related to secrets.
+- Read `Seed/Agent-Instructions/Access-and-Safety.md` before reviewing anything related to secrets.
 - Read `Skills/Instruction-Governance/SKILL.md` before changing durable instructions.
 - Do not assume `AGENTS.md` is user-facing. The user-facing agent instructions are in `Seed/AGENTS.md`.
 
@@ -50,7 +50,8 @@ private user workspace = separate local workspace
 - `Templates/` is a public source library area for future reusable templates. Project and app templates remain future-facing. The optional startup hook template is the only current implementation.
 - First-run setup lives in `Install.md`, `Seed/Agent-Instructions/Setup-Plan.md`, `Seed/Agent-Instructions/Inbox.md`, and `Seed/Agent-Instructions/Active-Threads.md`.
 - Daily workspace behavior lives in `Seed/AGENTS.md`. `Seed/CLAUDE.md` is a thin bridge that imports `Seed/AGENTS.md`; keep the rules only in `AGENTS.md` so both harnesses stay in sync. Do not duplicate behavior into `CLAUDE.md`.
-- Update, safety, heartbeat, troubleshooting, and support workflows live in `Seed/Agent-Instructions/Skills/`.
+- Update, heartbeat, troubleshooting and support workflows live in `Seed/Agent-Instructions/Skills/`. Native sign-in guidance and scanner checkpoints live in `Seed/Agent-Instructions/Access-and-Safety.md`.
+- Keep the chat starter usable without local files. Portable jobs must work from their instructions alone. Package only selected public instructions for account-based tools. Keep workspace helpers and private content local.
 - `Seed/Agent-Instructions/Soul.md` is only for durable assistant identity and felt user experience. It is a philosophical file for how the agent should feel. Change it carefully only for assistant name, personality, tone, relationship, or core-principle updates; do not put setup steps, onboarding scripts, troubleshooting flows, project instructions, examples, or skill workflows there.
 - `Seed/Agent-Instructions/Skills/` is the canonical skills folder for user workspaces.
 - If another harness needs a skills path, instructions should create a symlink to `Agent-Instructions/Skills/` instead of copying skills. `Seed/Scripts/link_skills.mjs` creates the Codex (`.agents/skills`) and Claude Code (`.claude/skills`) symlinks.
@@ -65,7 +66,7 @@ private user workspace = separate local workspace
 - The pre-commit hook scans staged content once. If no hook is installed, run
 `pnpm secret:scan -- --staged` before committing. Do not duplicate a successful
 hook scan for unchanged material. Routine reads and tool calls need no scan.
-Use the seed Secrets Vault skill for relevant checkpoint timing.
+Use the seed access and safety guide for relevant checkpoint timing.
 
 - For an explicit full repository audit, run:
 

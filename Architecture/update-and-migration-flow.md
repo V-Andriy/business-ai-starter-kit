@@ -1,58 +1,39 @@
-# Update And Migration Flow
+# Reviewed workspace updates
 
-This diagram shows the safe update path from the ignored public source cache
-into a private user workspace. Update review is inspect-first and approval-first
-for anything user-owned, hybrid, sensitive, or behavior-changing.
+Refreshing the ignored public cache and applying changes to a private
+workspace are separate operations. The current public
+[Update Review skill](../Seed/Agent-Instructions/Skills/Update-Review/SKILL.md)
+owns the procedure.
 
 ```mermaid
 flowchart TD
-  Trigger{"Update trigger"} --> Manual["User asks: Update my Business AI Starter Kit"]
-  Trigger --> Scheduled["Explicitly approved scheduled update scope"]
-  Manual --> Skill["Run Update-Review skill"]
-  Scheduled --> Skill
-
-  Skill --> Refresh["Refresh .business-ai-kit/source/"]
-  Refresh --> CacheState{"Source cache state"}
-  CacheState -- "Missing" --> Clone["Clone public kit into source/"]
-  CacheState -- "Healthy" --> Pull["git pull --ff-only"]
-  CacheState -- "Broken, dirty, conflicted" --> Backup["Move source/ to timestamped .business-ai-kit/backups/"]
-  Backup --> FreshClone["Clone fresh public kit into source/"]
-  CacheState -- "Network or Git failure" --> Recover["Try simple recovery, then record blocker if unresolved"]
-
-  Clone --> ReadSource["Read release summary and relevant changed files"]
-  Pull --> ReadSource
-  FreshClone --> ReadSource
-  Recover --> Usable["Leave workspace usable and log failure"]
-
-  ReadSource --> Compare["Compare source changes against installed workspace"]
-  Compare --> Useful{"Useful for this workspace?"}
-  Useful -- "No" --> NoChange["Stop without log or status edits"]
-  Useful -- "Yes" --> Ownership["Classify ownership and risk"]
-
-  Ownership --> ChangeType{"Change type"}
-  ChangeType -- "Kit-owned and low risk" --> ExplainSafe["Explain briefly"]
-  ChangeType -- "Hybrid" --> Proposal["Create plain-language proposal or proposed merge"]
-  ChangeType -- "User-owned" --> Preserve["Do not overwrite; explain why"]
-  ChangeType -- "Sensitive control file" --> Impact["Explain impact first"]
-  ChangeType -- "Secret behavior, privacy, publishing, external account" --> Safety["Route through Safety Gates"]
-
-  ExplainSafe --> ApplySafe["Apply safe kit-owned update"]
-  Proposal --> Approval{"User approves?"}
-  Impact --> Approval
-  Safety --> Approval
-  Approval -- "Yes" --> ApplyApproved["Apply approved change only"]
-  Approval -- "No" --> LeaveCurrent["Leave current workspace unchanged"]
-  Preserve --> LeaveCurrent
-
-  ApplySafe --> ScanNeed{"Commit or external handoff involved?"}
-  ApplyApproved --> ScanNeed
-  ScanNeed -- "Yes" --> SecretScan["Follow Secrets Vault scan timing; no duplicate hook scan"]
-  ScanNeed -- "No" --> LogReview["Log review in Automation-Log.md"]
-  SecretScan --> ScanResult{"Scanner passed?"}
-  ScanResult -- "Yes" --> LocalCommit["Commit workspace file changes locally with plain-language message when appropriate"]
-  ScanResult -- "No" --> Cleanup["Replace values with placeholders or ask for cleanup approval"]
-  Cleanup --> LogReview
-  LocalCommit --> LogReview
-  LeaveCurrent --> LogReview
-  Usable --> LogReview
+  Request["Owner requests update or approves a scoped review"] --> Helper{"Verified current updater?"}
+  Helper -- "No" --> Preserve
+  Helper -- "Yes" --> Check{"Cache status"}
+  Check -- "Missing" --> Clone["Clone public source"]
+  Check -- "Verified clean" --> Fetch["Fetch default branch and fast-forward only"]
+  Check -- "Unexpected, broken or edited" --> Preserve["Keep original and compare in a separate checkout"]
+  Fetch -- "Failure" --> Preserve
+  Clone --> Review["Read changelog and inspect actual differences"]
+  Fetch -- "Success" --> Review
+  Preserve --> Review
+  Review --> Need{"Useful change?"}
+  Need -- "No" --> Stop["Finish without a log or workspace edit"]
+  Need -- "Yes" --> Owner{"What would change?"}
+  Owner -- "Private content or custom job" --> Keep["Keep local version"]
+  Owner -- "Missing skill" --> Names["Check names, existing workflows and both links"]
+  Owner -- "Shipped file or shared rules" --> Compare["Compare original, installed and proposed files"]
+  Compare --> Proposal["Explain effect and preserve local edits"]
+  Names --> Proposal
+  Proposal --> Approval{"Required approval in scope?"}
+  Approval -- "No" --> Keep
+  Approval -- "Yes" --> Apply["Preserve prior version and apply only agreed changes"]
+  Apply --> Test["Verify both paths and retry a familiar job"]
+  Test -- "Failure" --> Restore["Restore affected edit and report limitation"]
+  Test -- "Success" --> Save["Record applied changes and save local checkpoint"]
 ```
+
+The [preparation helper](../scripts/prepare-workspace.mjs) has two narrow
+operations. Fresh setup requires an empty destination. Adding Skill Creator
+copies only its missing folder. Both preview by default. Any merge into
+shared rules or a customized workflow remains a separate reviewed edit.

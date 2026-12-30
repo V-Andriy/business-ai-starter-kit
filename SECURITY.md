@@ -24,12 +24,12 @@ before committing, sharing, publishing, or deploying work.
 - Do not commit real `.env` files, API keys, private keys, tokens, customer
   data, or private business context.
 - Use `.env.example` only for safe placeholders.
-- Store raw secret values in `.env` for local experiments or in a proper secret
-  manager for real business systems.
+- Use the service's sign-in or an approved private credential control. Never
+  paste a key, password or verification code into a conversation.
 - Rotate any credential that was accidentally pasted into chat, committed, or
   shared externally.
 
-Use [Secrets Vault](Seed/Agent-Instructions/Skills/Secrets-Vault/SKILL.md) for
+Use [Access and safety](Seed/Agent-Instructions/Access-and-Safety.md) for
 checkpoint timing. The commit hook scans staged content once. Scan relevant
 unverified changes before an external handoff; routine reads need no scan.
 

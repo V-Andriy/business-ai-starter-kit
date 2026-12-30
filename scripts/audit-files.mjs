@@ -43,7 +43,6 @@ const exceptions = {
     'Seed/Agent-Instructions/Workspace-Map.md': 'Starter workspace map, intentionally compact.',
     'Seed/Agent-Instructions/Active-Threads.md': 'Starter active work file, intentionally compact.',
     'Seed/Agent-Instructions/Decisions.md': 'Starter decision log, intentionally compact.',
-    'Seed/Agent-Instructions/Secrets-Vault.md': 'Starter secret metadata file, intentionally compact.',
     'Seed/Agent-Instructions/Current-Focus.md': 'Starter focus file, intentionally compact.',
     'Seed/Agent-Instructions/Business-Dossier.md': 'Starter dossier file, intentionally compact.',
     'Seed/Agent-Instructions/User-Dossier.md': 'Starter dossier file, intentionally compact.',

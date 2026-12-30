@@ -8,8 +8,6 @@ set -eu
 
 if [ -f "Scripts/secret_scan.mjs" ]; then
   node Scripts/secret_scan.mjs --staged
-elif [ -f ".business-ai-kit/source/Seed/Scripts/secret_scan.mjs" ]; then
-  node .business-ai-kit/source/Seed/Scripts/secret_scan.mjs --staged
 elif [ -f "Seed/Scripts/secret_scan.mjs" ]; then
   node Seed/Scripts/secret_scan.mjs --staged
 else
@@ -48,7 +46,7 @@ function main() {
   const workspace = path.resolve(args.workspace);
   const gitDir = path.join(workspace, '.git');
 
-  if (!fs.existsSync(gitDir)) {
+  if (!fs.lstatSync(gitDir, { throwIfNoEntry: false })) {
     let code = run('git', ['init', '-b', 'main'], workspace);
     if (code !== 0) code = run('git', ['init'], workspace);
     if (code !== 0) {
@@ -57,20 +55,23 @@ function main() {
     }
   }
 
-  const hooksDir = path.join(workspace, '.git', 'hooks');
-  fs.mkdirSync(hooksDir, { recursive: true });
+  const hooksDir = path.join(gitDir, 'hooks');
   const hookPath = path.join(hooksDir, 'pre-commit');
-
-  if (fs.existsSync(hookPath)) {
-    const existing = fs.readFileSync(hookPath, 'utf8');
-    if (!existing.includes('Business AI Kit secret scanner') && !existing.includes('secret_scan.mjs')) {
-      const backupPath = path.join(hooksDir, 'pre-commit.business-ai-kit-backup');
-      fs.writeFileSync(backupPath, existing, 'utf8');
-      console.log(`Existing pre-commit hook backed up to ${backupPath}`);
-    }
+  const active = spawnSync('git', ['rev-parse', '--git-path', 'hooks/pre-commit'], { cwd: workspace, encoding: 'utf8' });
+  const hooks = fs.lstatSync(hooksDir, { throwIfNoEntry: false });
+  if (!fs.lstatSync(gitDir).isDirectory() || (hooks && !hooks.isDirectory()) ||
+      active.status !== 0 || path.resolve(workspace, active.stdout.trim()) !== hookPath) {
+    console.error('Git uses a different hook location. Leave it intact and follow the manual staged scan procedure.');
+    return 1;
   }
 
-  fs.writeFileSync(hookPath, hook, 'utf8');
+  const existing = fs.lstatSync(hookPath, { throwIfNoEntry: false });
+  if (existing && (!existing.isFile() || fs.readFileSync(hookPath, 'utf8') !== hook || existing.nlink !== 1)) {
+    console.error('An existing pre-commit hook was preserved. Verify its checks before relying on it.');
+    return 1;
+  }
+  fs.mkdirSync(hooksDir, { recursive: true });
+  if (!existing) fs.writeFileSync(hookPath, hook, { flag: 'wx' });
   fs.chmodSync(hookPath, 0o755);
   console.log(`Installed pre-commit hook at ${hookPath}`);
   return 0;

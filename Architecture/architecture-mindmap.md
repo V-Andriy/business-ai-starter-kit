@@ -19,8 +19,12 @@ mindmap
       Useful first output
       Research brief
       Business writing
+      Day plan
+      Supplier costs
+      Customer quote follow-ups
       Meeting actions
       Process SOP
+      Save and reuse a job
       Ongoing project brief when needed
     Defaults
       One agent

@@ -1,14 +1,9 @@
 # Active Threads
 
-Purpose: short pointers to ongoing work that should resume across sessions.
-Project briefs own detailed status, decisions, and next actions.
-A listed next action does not authorize unattended execution.
+Keep short pointers to ongoing work. Each project's brief owns its status,
+decisions and next actions. A pointer never starts work on its own.
 
-## Threads
+## First setup
 
-### First Setup
-
-- Status: Pending essential local checks.
-- Next action: Complete local checks, brief onboarding, profile confirmation, and weekly maintenance setup; deliver a useful first output.
-- Required user/business onboarding: Pending.
-- Weekly maintenance: Pending host scheduling check and confirmed timing.
+Follow [Setup Plan](Setup-Plan.md) from the last verified step in
+[Agent State](Agent-State.md). Remove this section once setup is complete.

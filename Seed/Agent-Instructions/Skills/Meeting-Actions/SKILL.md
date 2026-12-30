@@ -1,30 +1,22 @@
 ---
 name: meeting-actions
-description: Use when the user provides meeting notes or a transcript and wants decisions, follow-up actions, and open questions.
+description: Turn meeting notes or a transcript into decisions, assigned work and unresolved questions. Skip general writing and day planning.
 ---
 
-# Meeting To Actions
+# Meeting actions
 
-## First Output
+Lead with what changed. Separate decisions, actions and open questions.
+For several actions, show the owner, deliverable and due date together.
 
-Return a short summary followed by decisions, actions, and unresolved questions. For actions, use owner, action, and due date columns when several items need comparison.
+Use only the supplied evidence. Keep proposals distinct from agreements.
+For example, "Priya could check Friday" leaves the owner and date open.
+"Priya agreed to check by Friday" gives both.
 
-## Read The Evidence
+## Check the handoff
 
-Use the supplied notes or transcript. Preserve distinctions between proposals, accepted decisions, and discussion. Do not infer approval from silence or turn every suggestion into an assigned task.
+Combine duplicates. Flag missing owners, deadlines, conflicting accounts
+and dependencies. Verify figures and commitments against the notes. Remove
+private discussion from any version meant for others.
 
-## Resolve Uncertainty
-
-Use "Unassigned" or "Not specified" for missing owners or dates. Label an inferred deadline as proposed. Note conflicting statements and ask only when resolving them is required for the user's next step.
-
-## Make Actions Usable
-
-Start actions with a verb and identify the deliverable. Combine duplicates and keep dependencies visible. Link an existing project brief if the work continues there; avoid creating a separate project for every meeting.
-
-## Quality Check
-
-Verify names, commitments, numbers, and dates against the source. Ensure each reported decision was actually accepted. Remove unrelated sensitive discussion from any shareable summary.
-
-## Boundary
-
-Do not send follow-ups, create calendar events, or write to external task tools unless explicitly requested. A drafted follow-up message is a local output, not a sent message.
+Return the list for review. Ask before sending follow-ups, scheduling
+events or updating an external task tracker.

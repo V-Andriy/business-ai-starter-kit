@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test from 'node:test';
+import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   approvalToken,
@@ -19,6 +19,8 @@ import {
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const asset = path.join(repo, 'Seed', 'Agent-Instructions', 'Skills', 'portable-workspace-context', 'assets', 'business-ai-workspace');
 const scanner = path.join(repo, 'Seed', 'Scripts', 'secret_scan.mjs');
+const fixtures = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-bridge-suite-'));
+after(() => fs.rmSync(fixtures, { recursive: true, force: true }));
 
 function context(alias = 'primary-business', fact = 'The preferred review style is concise and evidence-led.') {
   return `# Portable Workspace Context
@@ -47,7 +49,7 @@ function context(alias = 'primary-business', fact = 'The preferred review style 
 }
 
 function fixture(name, alias = 'primary-business') {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), `business-ai-bridge-${name}-`));
+  const root = fs.mkdtempSync(path.join(fixtures, name + '-'));
   const workspace = path.join(root, 'Workspace With Spaces');
   const portable = path.join(workspace, 'Agent-Instructions', 'Portable-Context.md');
   const skillAsset = path.join(workspace, 'Agent-Instructions', 'Skills', 'portable-workspace-context', 'assets', 'business-ai-workspace');
@@ -57,7 +59,7 @@ function fixture(name, alias = 'primary-business') {
   fs.copyFileSync(scanner, path.join(workspace, 'Scripts', 'secret_scan.mjs'));
   fs.writeFileSync(portable, context(alias));
   const home = path.join(root, 'Home With Spaces');
-  const env = { ...process.env, HOME: home, CLAUDE_CONFIG_DIR: path.join(home, 'Claude Config') };
+  const env = { HOME: home, CLAUDE_CONFIG_DIR: path.join(home, 'Claude Config') };
   return { root, workspace, portable, home, env };
 }
 
@@ -103,6 +105,8 @@ test('installs self-contained private Codex and Claude skills', () => {
   assert.equal(result.targets.length, 2);
   for (const kind of ['codex', 'claude']) {
     const skill = target(item.home, kind, item.env);
+    assert.match(fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8'), /^name: business-ai-workspace$/m);
+    assert.equal(fs.existsSync(path.join(skill, 'consumer.md')), false);
     assert.ok(fs.existsSync(path.join(skill, '.business-ai-managed.json')));
     assert.equal(fs.lstatSync(skill).isSymbolicLink(), false);
     assert.equal(fs.statSync(path.join(skill, 'references', 'registry.json')).mode & 0o777, 0o600);

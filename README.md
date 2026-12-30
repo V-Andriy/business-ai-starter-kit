@@ -1,102 +1,114 @@
 # Business AI Starter Kit
 
-A private local workspace for business work with Codex or Claude Code.
-Ask for an outcome, get a useful first draft, and keep just enough context to
-continue later. Status: alpha, for guided pilots and early users.
+Bring a customer question, meeting notes or two supplier quotes to the AI
+app you already use. Get a result you can check today. If the job comes up
+often, show the AI what to change and ask it to save the method.
 
-## Start With Useful Work
+## Try it in a chat
 
-Use the kit to compare options, write business material, turn meeting notes
-into actions, or document a repeatable process. It provides a small set of
-workflows, local change history, secret scanning, and clear privacy boundaries.
+Copy the [short starter message](Install.md) and add rough notes. You can
+start without installing anything. Try fictional examples before sharing
+business details. Each service has its own rules for storing conversations.
 
-- One agent and the current model settings are the default.
-- Context and skills load when relevant to the task.
-- A brief required onboarding establishes business context and confirms a short profile.
-- Ongoing projects start with one brief and the actual output.
-- Setup includes one small weekly maintenance check; startup hooks remain optional.
-- Local Git is the default; external backup needs approval.
+- [Plan my day](Seed/Agent-Instructions/Skills/plan-my-day/SKILL.md).
+  "I have 30 minutes before a call. Which of these tasks should I start?"
+- [Compare supplier quotes](Seed/Agent-Instructions/Skills/compare-supplier-quotes/SKILL.md).
+  "Which offer costs less once we include delivery and minimum orders?"
+- [Follow up on quotes](Seed/Agent-Instructions/Skills/follow-up-on-quotes/SKILL.md).
+  "Which customers are due a reply? Draft the first one for me."
 
-## Quick Start
+See [what your app can save](Architecture/agent-apps.md) for Microsoft
+Copilot, Meta Muse, ChatGPT dots, Claude Duet and T3 Code. If the app can't
+save a skill, keep the short note it gives you for the next chat.
 
-1. Open Codex or Claude Code in a folder for your private workspace.
-2. Paste this message:
+## One job, then next week's job
+
+Imagine you run a bakery. "Noor asked to pick up a lemon cake at noon on
+Friday. The kitchen hasn't confirmed. Draft a reply."
+
+> Hi Noor, thanks for asking about the lemon cake. We'll check whether Friday
+> at noon works and get back to you.
+
+Tell it what matters. "Only promise a time the kitchen has confirmed for
+that order. Save what we just did so I can run it again next week."
+
+The AI checks for a routine you already have, explains the rule and tries a
+second order. You can see what it will draft and what still needs you.
+The reusable instructions are called a skill. Saving the method gives no
+permission to send a reply or set a timer.
+
+Next week, say "Draft the pickup reply for Eli. Two rye loaves. The kitchen
+confirmed his requested time of Saturday at 10."
+
+> Hi Eli, your two rye loaves are confirmed for pickup Saturday at 10.
+> See you then!
+
+You can ask "What does this check?", "Always include the quantity when we
+know it" or "Undo that change." The order and earlier replies stay intact.
+
+## Keep it simple
+
+Say "Just this order" for an exception. Say "Keep all my replies short"
+for a general preference. Neither needs a new routine. When two jobs start
+to look alike, ask "What could we combine?" The AI shows what would change
+and checks that both requests would still work. You decide what to keep.
+
+## Keep your work in a private folder
+
+For local history and shared skills, open an empty folder in Codex or Claude
+Code, directly or through a compatible local T3 Code thread. Give the AI this
+one-time message and include today's job.
 
 ```text
-Set up my Business AI Starter Kit workspace using the official instructions:
+Set up my private Business AI Starter Kit workspace here.
 https://raw.githubusercontent.com/V-Andriy/business-ai-starter-kit/refs/heads/main/Install.md
-
-Follow the folder safety checks, then help me produce a useful first output.
 ```
 
-The agent checks the folder before copying anything, prepares local tools and
-safety checks, and asks what would make the workspace useful today. Existing
-files are not overwritten without approval. A short conversation covers your role,
-business objective, current process, constraints, privacy, and communication
-preferences. The agent reuses what you already shared and confirms its summary.
-Naming the assistant is optional; sensitive personal details are not required.
+The AI checks the folder before copying anything. If it finds unrelated
+files, it offers a separate location. You can still get a draft during setup.
 
-Try a concrete request:
+## Coming back
+
+Open the same folder and describe what you need. "Where were we?" picks up
+ongoing work. A single draft needs no project folder. You can also compare
+supplier offers, pull actions out of a meeting or make a checklist for staff.
+
+Already have the kit? Open your existing workspace and paste this message.
 
 ```text
-Compare these three suppliers against these requirements and give me a short
-recommendation with sources and open questions.
+Review the latest kit using a separate copy. Leave my current files alone.
+Read this guide before running any updater. Show me how to add Skill Creator
+and keep my changes. Ask before applying anything.
+https://raw.githubusercontent.com/V-Andriy/business-ai-starter-kit/refs/heads/main/Seed/Agent-Instructions/Skills/Update-Review/SKILL.md
 ```
 
-```text
-Turn these meeting notes into decisions, open questions, and owner/action/date
-items. Mark missing owners or dates rather than guessing.
-```
+## What local setup includes
 
-## What Stays Simple
+After the first result, confirm a short summary of your work and preferences.
+Leave out anything private. The AI checks whether your app can review open
+work in this folder once a week. It explains usage and asks before scheduling.
+You can decline or ask for a review when you need one. AI runs use your
+plan or credits.
 
-A quick draft needs no project folder. Work that continues across sessions gets
-a small project brief; extra trackers are added only when needed. The agent
-reads the relevant sources rather than every dossier and log at startup.
+## Tool compatibility
 
-Setup includes one weekly local maintenance check with confirmed timing and
-host consent. It stays quiet when nothing meaningful changes. If the host
-cannot schedule it, the agent records a blocker and a manual weekly fallback.
-Manual reviews are also available. AI checks consume usage when they run. The kit
-cannot guarantee a particular monthly-plan allowance, token saving, or price.
-A local activity gate helps narrow a review after it starts; it is not a way
-to avoid the cost of launching an AI run.
+Codex reads `AGENTS.md`. Claude Code imports it from `CLAUDE.md`. Both tools
+share one set of skills. Avoid editing the same files simultaneously.
+Cowork, cloud sessions and other tools need separate compatibility checks.
+See the [host review and acceptance checks](Architecture/model-and-skill-review.md).
 
-## Tool Compatibility
+## Use your preferences in another project
 
-Codex uses `AGENTS.md`; Claude Code imports it from `CLAUDE.md`. Both use the
-canonical skills folder through their respective links. Avoid simultaneous
-edits to the same files. Cowork is a separate product surface: verify its
-current support before assuming Claude Code imports, hooks, or skills work
-there. Other harnesses also need a documentation-based compatibility check.
-
-See the [model and skill review](Architecture/model-and-skill-review.md) for
-sources, design decisions, and manual acceptance scenarios.
-
-## Portable Context Across Projects
-
-You can optionally prepare a small approved snapshot for use in other projects.
-The bridge exports only `Agent-Instructions/Portable-Context.md`, never live
-access to dossiers, private notes, projects, or credentials. Each install or
-refresh needs an exact preview, a relevant secret check, and explicit approval.
-It does not refresh automatically or run during weekly maintenance.
-
-Invoke `$business-ai-workspace` in Codex or `/business-ai-workspace` in Claude
-Code to load the installed consumer. Multiple workspaces use distinct aliases.
-Target-project rules remain authoritative. Local storage is not local inference:
-the active provider can process the approved snapshot when you invoke it.
-
-The bridge can also create a detached Cowork ZIP for manual upload. Verify the
-current Cowork skill interface and obtain separate approval before uploading.
-Disabling a local snapshot prevents future reads but cannot erase existing
-conversation context or copies already uploaded elsewhere.
-
+Ask for a [short profile](Seed/Agent-Instructions/Skills/portable-workspace-context/SKILL.md)
+if another project needs your preferences. You review the exact text and
+destination before each copy or refresh. Other projects get no live access
+to this folder. Disabling the copy cannot erase what an app already received.
 
 ## Privacy And Recovery
 
-Your workspace is separate from this public repository. Keep private business
-context, client files, notes, and credentials there. Secret scanning reduces
-accidental exposure; it does not replace reviewing an external handoff.
+Keep client files and notes in your private folder. Use the app's sign-in
+screen for account access. Keep passwords and verification codes out of chat
+and files. Review what you share even after a successful secret scan.
 
 The kit adds no analytics, telemetry, or background reporting. Your chosen AI
 tool and any explicitly connected service have their own data handling terms.
@@ -113,11 +125,10 @@ spending, or destructive actions. Feedback and private GitHub backup are optiona
 - [SECURITY.md](SECURITY.md): security reporting and secret handling.
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution and release checks.
 
-Maintainers use `pnpm check` for audit and secret scans and `pnpm check:context`
-for the isolated startup-hook and activity-gate checks. `pnpm check` is an
-explicit repository audit with a full public-file secret scan. Ordinary
-`pnpm secret:scan` checks changed files; the commit hook checks staged content
-once. Routine read-only work does not need scanning.
+Maintainers use `pnpm check` for the file audit, full public-file secret scan
+and fixture tests. Run `pnpm test:workspace` for installation, upgrades and
+saved jobs alone. Ordinary `pnpm secret:scan` checks changed files. The
+commit hook checks staged content once.
 
 ## Boundaries And Support
 
