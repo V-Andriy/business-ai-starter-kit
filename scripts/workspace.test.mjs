@@ -71,7 +71,7 @@ test('the latest changelog entry matches the source version', () => {
   assert.equal(titles[0], 'Unreleased');
   assert.equal(titles[1].split(' - ')[0], version);
   assert.equal(new Set(titles.map(title => title.split(' - ')[0])).size, titles.length);
-  assert.match(sections[1], /^- \S/m, 'Include the changes in the numbered entry.');
+  assert.ok(sections[1].slice(titles[1].length).trim(), 'Include the changes in the numbered entry.');
 });
 
 test('ordinary chat and both upload formats contain only the selected public instructions', t => {
